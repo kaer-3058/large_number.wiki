@@ -1147,9 +1147,7 @@ int数位显示：large_number:digital_display/digital_display_int
 
 在函数 "particle/holographic_projection/if" 里的第18行开始添加如下格式的命令：
 
-`execute if block ~ ~ ~ <方块ID|方块标签>[方块状态]{数据标签} run data modify storage large_number:math temp_particle set value "<dust粒子的四个特殊参数>"`
-
-方块状态和数据标签都是可选的
+`execute if block ~ ~ ~ xxx run data modify storage large_number:math temp_particle set value "<dust粒子的特殊参数>"`
 
 ```
 先扫描：execute positioned x y z run function large_number:particle/holographic_projection/scan.start
@@ -1400,7 +1398,7 @@ double排序
 
 基础字符串排序 - 字典序 - 冒泡排序法 - 正序：large_number:list_operation/sort/string_dictionary_order_basic/start
 
-排序方法：仅检查字符串第一个字符。从前往后依次是：0~9、a~z、A~Z、其他字符、空串。
+排序方法：仅检查字符串第一个字符。从前往后依次是：0\~9、a\~z、A\~Z、其他字符、空串。
 
 ```
 字符顺序表：function large_number:list_operation/sort/string_dictionary_order_basic/datapack
@@ -1437,7 +1435,7 @@ double排序
 
 测试1：large_number:random/binomial_distribution/test1
 
-测试内容：若输入值里包含2的幂，则有50%概率减去2的幂，从2^30到2^0测试31次，返回测试后的输入值
+测试内容：若输入值里包含2的幂，则有50%概率减去2的幂，从2\^30到2\^0测试31次，返回测试后的输入值
 
 ```
 输入(只接受正值)：#binomial_distribution.test1.input int
@@ -1585,10 +1583,10 @@ $$
 
 $$
 f(x;\lambda)=
-\left\{\begin{matrix}
+\left \{ \begin{matrix}
 \lambda\mathrm{e}^{-\lambda x} &,\ x\ge 0\\
 0 &,\ x< 0
-\end{matrix}\right.
+\end{matrix}\right .
 $$
 
 概率分布函数 (用于生成随机数)：
@@ -1615,7 +1613,7 @@ $$
 
 $$
 f(x)=
-\left\{\begin{matrix}
+\left \{\begin{matrix}
 \frac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}\mathrm{e}^{-\lambda x} &,\ x\ge 0\\
 0 &,\ x< 0
 \end{matrix}\right.
@@ -1653,7 +1651,7 @@ $$
 概率密度函数：
 
 $$
-g(x)=\left\{\begin{matrix}
+g(x)=\left \{\begin{matrix}
 \frac{1}{b-a}\left ( 1-\left ( \frac{x-a}{b-a}  \right )^p  \right ) ^{\frac{1}{p}-1 }\left ( \frac{x-a}{b-a}  \right )^{p-1} & ,\ x\in [a,b]\\
 \\
 0& ,\ x\notin [a,b]
@@ -1663,7 +1661,7 @@ $$
 累积分布函数 (值域为[0,1])：
 
 $$
-h(x)=\left\{\begin{matrix}
+h(x)=\left \{\begin{matrix}
 0& ,\ x< a\\
 1-\left ( 1-\left ( \frac{x-a}{b-a}  \right )^p  \right )^{\frac{1}{p} }& ,\ x\in [a,b]\\
 1& ,\ x>b
@@ -1674,16 +1672,16 @@ $$
 
 $$
 \begin{aligned}
-& \mathrm{beta函数形式：}\frac{b-a}{p}\ \mathrm{Β}\left( \frac{1}{p}+1,\frac{1}{p} \right)+a \\
+& \mathrm{beta函数形式：}\frac{b-a}{p}\ \mathrm{Β}\left ( \frac{1}{p}+1,\frac{1}{p} \right )+a \\
 \\
-& \mathrm{gamma函数形式：}\frac{(b-a)\left ( \Gamma\left( \frac{1}{p} \right) \right )^2 }{2p\Gamma\left( \frac{2}{p} \right)} +a
+& \mathrm{gamma函数形式：}\frac{(b-a)\left ( \Gamma\left ( \frac{1}{p} \right ) \right )^2 }{2p\Gamma\left ( \frac{2}{p} \right )} +a
 \end{aligned}
 $$
 
 方差：
 
 $$
-\mathrm{beta函数形式：}\frac{(b-a)^2}{p}\ \mathrm{Β}\left( \frac{2}{p}+1,\frac{1}{p} \right)-\left( \frac{b-a}{p}\ \mathrm{Β}\left( \frac{1}{p}+1,\frac{1}{p} \right)  \right)^2
+\mathrm{beta函数形式：}\frac{(b-a)^2}{p}\ \mathrm{Β}\left ( \frac{2}{p}+1,\frac{1}{p} \right )-\left ( \frac{b-a}{p}\ \mathrm{Β}\left ( \frac{1}{p}+1,\frac{1}{p} \right )  \right )^2
 $$
 
 > 这个分布是我自己人为构造的，严格来说这个分布并不能叫偏匀分布，应该有一个更好的名词。
@@ -1703,7 +1701,7 @@ $$
 公式：
 
 $$
-f(x)=\sqrt{2\sqrt{\left (\frac{2}{a\pi}+\frac{\ln(1-x^2)}{2}\right)^2-\frac{\ln(1-x^2)}{a}}-\left(\frac{4}{a\pi}+\ln(1-x^2)\right)}
+f(x)=\sqrt{2\sqrt{\left (\frac{2}{a\pi}+\frac{\ln(1-x^2)}{2}\right )^2-\frac{\ln(1-x^2)}{a}}-\left (\frac{4}{a\pi}+\ln(1-x^2)\right )}
 $$
 
 此公式由逆误差函数的近似公式变形而来，可用于近似计算标准正态分布临界值。
@@ -2060,7 +2058,7 @@ $$
 递推公式：
 
 $$
-\Gamma\left(x+1\right)=x\Gamma\left(x\right)=\Gamma\left(x+1-a\right)\cdot\prod_{n=1}^{a}x+1-n,\ a\in\mathbf{N}
+\Gamma\left (x+1\right )=x\Gamma\left (x\right )=\Gamma\left (x+1-a\right )\cdot\prod_{n=1}^{a}x+1-n,\ a\in\mathbf{N}
 $$
 
 注：Π为连乘符号。a的取值取决于要把x钳制到哪个区间。
@@ -2768,7 +2766,7 @@ $$
 连分数开根号公式：
 
 $$
-\sqrt{x}\ =\cfrac{x-\left\lfloor\sqrt{x}\right\rfloor^2}{2\left\lfloor\sqrt{x}\right\rfloor+\cfrac{x-\left\lfloor\sqrt{x}\right\rfloor^2}{2\left\lfloor\sqrt{x}\right\rfloor+\cfrac{x-\left\lfloor\sqrt{x}\right\rfloor^2}{2\left\lfloor\sqrt{x}\right\rfloor+...}}}+\left\lfloor\sqrt{x}\right\rfloor
+\sqrt{x}\ =\cfrac{x-\left \lfloor\sqrt{x}\right \rfloor^2}{2\left \lfloor\sqrt{x}\right \rfloor+\cfrac{x-\left \lfloor\sqrt{x}\right \rfloor^2}{2\left \lfloor\sqrt{x}\right \rfloor+\cfrac{x-\left \lfloor\sqrt{x}\right \rfloor^2}{2\left \lfloor\sqrt{x}\right \rfloor+...}}}+\left \lfloor\sqrt{x}\right \rfloor
 $$
 
 此为无限连分数，算的层数越多越接近。
@@ -2961,7 +2959,7 @@ $$
 二阶导数公式：
 
 $$
-f''\left ( x_i \right )\approx\frac{f\left ( x_i+\Delta x \right )+f\left ( x_i-\Delta x \right )-2f\left ( x_i \right )}{\left(\Delta x\right)^2}
+f''\left ( x_i \right )\approx\frac{f\left ( x_i+\Delta x \right )+f\left ( x_i-\Delta x \right )-2f\left ( x_i \right )}{\left (\Delta x\right )^2}
 $$
 
 所求导的函数直接取"表达式求值 - 科学计算"解析出来的逆波兰式
