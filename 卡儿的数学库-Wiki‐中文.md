@@ -2082,7 +2082,7 @@ $$
 
 行列式输入规则：必须有两层列表，每个子列表表示一行。如果该行某个元素为0也必须输入0，不支持元素省略。
 
-例如 [[4,15,7],[6,13,4],[28,2,12]] = 
+例如 [ [4,15,7],[6,13,4],[28,2,12] ] = 
 
 $$
 \begin{vmatrix}
@@ -2669,7 +2669,11 @@ $$
 逆\Gamma\left ( {x+1} \right )\sim \frac {\ln {\left ( {\frac {x} {\sqrt {2π}}} \right )}} {\mathrm{LambertW}\left ( {\frac {\ln {\left ( {\frac {x} {\sqrt {2π}}} \right )}} {\mathrm{e}}} \right )}-\frac {1} {2}+\frac {1} {30x}
 $$
 
-相关论文：https://ir.lib.uwo.ca/etd/5365/，https://www.ams.org/journals/proc/2012-140-04/S0002-9939-2011-11023-2/
+相关论文：
+
+https://ir.lib.uwo.ca/etd/5365/
+
+https://www.ams.org/journals/proc/2012-140-04/S0002-9939-2011-11023-2/
 
 逆Γ(x+1)在(𝜆, 1.13)区间的近似：
 
@@ -3298,7 +3302,7 @@ $$
 
 说明：Pi表示点的坐标。Pi是按顺序把控制点的各个坐标轴的信息代入算出曲线在该坐标的信息。也就是说，贝塞尔曲线是以"参数方程"的形式计算的，参变量为t。
 
-也就是说。例如有三个控制点：[[x0, y0, z0],[x1, y1, z1],[x2, y2, z2]]
+也就是说。例如有三个控制点：[ [x0, y0, z0],[x1, y1, z1],[x2, y2, z2] ]
 
 则先代入x0、x1、x2计算出曲线的x坐标，然后y0、y1、y2计算出曲线的y坐标……以此类推。
 
@@ -3399,7 +3403,11 @@ $$
 |x| ^ p+|y| ^ p=r ^ p
 $$
 
-参见：https://zhuanlan.zhihu.com/p/702594704，https://zhuanlan.zhihu.com/p/591627726
+参见：
+
+https://zhuanlan.zhihu.com/p/702594704
+
+https://zhuanlan.zhihu.com/p/591627726
 
 ```
 半径：#star_line.r int
