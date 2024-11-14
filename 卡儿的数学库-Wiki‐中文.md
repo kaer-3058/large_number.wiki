@@ -1583,7 +1583,7 @@ $$
 
 $$
 f(x;\lambda)=
-\left \{ \begin{matrix}
+\left \\{ \begin{matrix}
 \lambda\mathrm{e}^{-\lambda x} &,\ x\ge 0\\
 0 &,\ x< 0
 \end{matrix}\right .
@@ -1613,7 +1613,7 @@ $$
 
 $$
 f(x)=
-\left \{\begin{matrix}
+\left \\{\begin{matrix}
 \frac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}\mathrm{e}^{-\lambda x} &,\ x\ge 0\\
 0 &,\ x< 0
 \end{matrix}\right.
@@ -1651,7 +1651,7 @@ $$
 概率密度函数：
 
 $$
-g(x)=\left \{\begin{matrix}
+g(x)=\left \\{\begin{matrix}
 \frac{1}{b-a}\left ( 1-\left ( \frac{x-a}{b-a}  \right )^p  \right ) ^{\frac{1}{p}-1 }\left ( \frac{x-a}{b-a}  \right )^{p-1} & ,\ x\in [a,b]\\
 \\
 0& ,\ x\notin [a,b]
@@ -1661,7 +1661,7 @@ $$
 累积分布函数 (值域为[0,1])：
 
 $$
-h(x)=\left \{\begin{matrix}
+h(x)=\left \\{\begin{matrix}
 0& ,\ x< a\\
 1-\left ( 1-\left ( \frac{x-a}{b-a}  \right )^p  \right )^{\frac{1}{p} }& ,\ x\in [a,b]\\
 1& ,\ x>b
