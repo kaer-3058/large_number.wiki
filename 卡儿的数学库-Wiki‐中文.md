@@ -18,6 +18,12 @@
 
 　
 
+#### 数学库的原理
+
+https://github.com/kaer-3058/large_number/wiki/%E6%95%B0%E5%AD%A6%E5%BA%93%E7%9A%84%E5%8E%9F%E7%90%86%E2%80%90%E4%B8%AD%E6%96%87
+
+　
+
 #### 本数据包唯一标识符
 
 ```
