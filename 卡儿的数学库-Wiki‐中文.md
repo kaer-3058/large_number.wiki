@@ -68,6 +68,12 @@ ln的初始数据库：
 
 　
 
+#### 函数图像
+
+![](https://s21.ax1x.com/2024/11/30/pA5xX9O.jpg)
+
+　
+
 #### [三角函数] 六个基本三角函数
 
 ```
@@ -3486,12 +3492,6 @@ storage large_number:math lightning_bolt_Pos
 execute positioned x y z rotated x y run function large_number:particle/lightning_bolt_instant/start
 直接把计算出来的坐标用于显示粒子。传入执行位置和执行朝向，位移和旋转的基点是曲线的第一个点
 ```
-
-　
-
-#### 函数图像
-
-![](https://s21.ax1x.com/2024/11/30/pA5xX9O.jpg)
 
 　
 
