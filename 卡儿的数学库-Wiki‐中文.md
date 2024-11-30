@@ -3489,6 +3489,12 @@ execute positioned x y z rotated x y run function large_number:particle/lightnin
 
 　
 
+#### 函数图像
+
+![](https://s21.ax1x.com/2024/11/30/pA5xX9O.jpg)
+
+　
+
 #### 参考文献
 
 > 小豆数学库：https://github.com/xiaodou8593/math2.0
