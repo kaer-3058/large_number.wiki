@@ -24,6 +24,12 @@ https://github.com/kaer-3058/large_number/wiki/%E6%95%B0%E5%AD%A6%E5%BA%93%E7%9A
 
 　
 
+#### 更新日志 changelog
+
+https://github.com/kaer-3058/large_number/wiki/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97-changelog
+
+　
+
 #### 本数据包唯一标识符
 
 ```
