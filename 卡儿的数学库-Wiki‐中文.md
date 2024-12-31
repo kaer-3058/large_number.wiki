@@ -2191,9 +2191,11 @@ $$
 函数路径：large_number:gamma_function/robert_h_windschitl/start
 
 Robert H. Windschitl在2002年提出的方法，其在十进制可获得有效数字八位数的精确度，已足以填满单精度浮点数的二进制有效数字24位：
+
 $$
 \Gamma(x+1)\approx \sqrt{\frac{2\pi}{x+1}}\left ( \frac{x+1}{\mathrm{e}}\sqrt{(x+1)\sinh{\left ( \frac{1}{x+1} \right ) }+\frac{1}{810(x+1)^6}} \right )^{x+1}
 $$
+
 由于数学库的浮点精度，实际上达不到这么多位有效数字，但在大多数情况下都比斯特林公式更准确。
 
 ```
@@ -3310,8 +3312,9 @@ $$
 当心数值方法造成的浮点误差累积
 
 公式：
+
 $$
-\sum_{x=<min>}^{<max>}f(x)
+\sum_x f(x)
 $$
 
 1. 对自然数求和
@@ -3365,6 +3368,7 @@ $$
 公式：
 
 s(x)在周期P内的傅里叶展开式（n≥1）
+
 $$
 \begin{aligned}
 & A_0=\frac{1}{P}\int_{P}s(x)\ \mathrm{d}x \\
