@@ -1,4 +1,4 @@
-## 卡儿的数学库 v.1.17
+## 卡儿的数学库 v.1.18
 
 - [English]()
 
@@ -18,6 +18,18 @@
 
 　
 
+#### 数学库简介
+
+它集结了我近年来学习MC命令和高等数学的成果，在MC函数宏时代下发展出来的一个库。
+
+一开始是为了解决用MC命令扣除玩家的前N级经验。
+
+我做这个库的意图就是为了让mcf的开发多一种可依赖的库。不再让开发者一想到mcf没有原生的数学运算就感到无从下手。
+
+本数学库搭载了最先进最强大的数值计算系统，为MC数据包建立了科学计算方面的业界顶级的数学前置库。让看到本数据包的人都不禁感叹一声：“MC数据包居然可以做到这样”。拥有几乎完备的命令接口，可以说你能想到的数值计算的需求这里都有。
+
+　
+
 #### 数学库的原理
 
 https://github.com/kaer-3058/large_number/wiki/%E6%95%B0%E5%AD%A6%E5%BA%93%E7%9A%84%E5%8E%9F%E7%90%86%E2%80%90%E4%B8%AD%E6%96%87
@@ -34,15 +46,17 @@ https://github.com/kaer-3058/large_number/wiki/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF
 
 ```
 storage large_number:const version
-当前内容是："large_number v.1.17"
+当前内容是："large_number v.1.18"
 
 协议版本：#k.la.version const
-当前为：1017
+当前为：1018
 ```
 
 　
 
 #### 常数
+
+这些常数仅用于方便取值，修改它们并不会改变本数学库里的任何算法。本数学库引用常数的方式是直接在算法里写死。
 
 ```
 圆周率 π：storage large_number:const "π"
@@ -50,6 +64,66 @@ storage large_number:const version
 欧拉常数 γ：storage large_number:const "γ"
 黄金比例 φ：storage large_number:const "φ"
 非数 NaN：storage large_number:math buffer_NaN
+
+二倍的圆周率 τ：storage large_number:const "τ"
+double的最小值：storage large_number:const double_min
+double的最大值：storage large_number:const double_max
+double的绝对值的最小值：storage large_number:const double_abs_min
+```
+
+　
+
+#### 数学库内可用资源包翻译的文本
+
+```
+{
+"键名": "默认文本",
+
+"large_number.curve_length.end": "\u00A77\u00A7o曲线长度计算完成",
+"large_number.definite_integral.end": "\u00A77\u00A7o定积分求解完成",
+"large_number.definite_integral.start": "\u00A77\u00A7o定积分开始计算",
+"large_number.large_division.end": "\u00A77\u00A7o大数除法计算完成",
+"large_number.exp_e.x_database.command_times": "已执行函数large_number: exp_e.x/database里的1714条命令，录入了\u00A7e1713\u00A7r条数据",
+"large_number.expression_evaluation.end": "\u00A77\u00A7o表达式解析完成",
+"large_number.expression_evaluation.to_rev_polish_notation.end": "\u00A77\u00A7o表达式转换完成",
+"large_number.fourier_series_numerical.start": "\u00A77\u00A7o傅里叶级数开始计算",
+"large_number.fourier_series_numerical.end": "\u00A77\u00A7o傅里叶级数计算完成！",
+"large_number.fourier_series_numerical.diff_start": "\u00A77\u00A7o傅里叶级数：%1$s\u00A77\u00A7o的积分开始计算",
+"large_number.fourier_series_numerical.diff_end": "\u00A77\u00A7o傅里叶级数：%1$s\u00A77\u00A7o的积分求解完成",
+"large_number.fourier_series_numerical.ope.end": "\u00A77\u00A7o傅里叶级数值计算完成",
+"large_number.gamma_function_recursion_database.command_times": "已执行函数large_number: gamma_function/recursion/database里的1008条命令，录入了\u00A7e1007\u00A7r条数据",
+"large_number.ln_database.command_times": "已执行函数large_number: ln/ln_database中的10001条命令，录入了\u00A7e10000\u00A7r条数据",
+"large_number.database_uninstall": "\u00A77\u00A7o数据库卸载成功",
+"large_number.ope_pi.diff_start": "[圆周率 π]：开始分步计算圆周率...",
+"large_number.ope_pi.diff_end": "[圆周率 π]：计算完成！",
+"large_number.ope_pi.tell": "[\u00A7e卡儿的数学库\u00A7r]\n圆周率π [%1$s位]：\n%2$s",
+"large_number.parabola.end": "\u00A77抛物线解析完成",
+"large_number.bezier_curve_n.diff_start": "\u00A77\u00A7oN阶贝塞尔曲线开始计算",
+"large_number.bezier_curve_n.end": "\u00A77\u00A7oN阶贝塞尔曲线求解完成",
+"large_number.function_graph_1.end": "\u00A77\u00A7o一元函数图像绘制完成",
+"large_number.function_graph_1.diff_start": "\u00A77\u00A7o一元函数图像开始绘制",
+"large_number.function_graph_1.diff_end": "\u00A77\u00A7o一元函数图像绘制完成",
+"large_number.function_graph_2.end": "\u00A77\u00A7o二元函数图像绘制完成",
+"large_number.function_graph_2.diff_start": "\u00A77\u00A7o二元函数图像开始绘制",
+"large_number.function_graph_2.diff_end": "\u00A77\u00A7o二元函数图像绘制完成",
+"large_number.holographic_projection.end": "\u00A77\u00A7o全息粒子投影：扫描完成！",
+"large_number.timestamp_database.command_times": "已执行函数large_number:timestamp/database中的66条命令，录入了\u00A7e65\u00A7r条数据",
+
+"large_number.timestamp.time": "现在是：GMT%1$s%2$s %3$s年%4$s月%5$s日，%6$s时%7$s分%8$s秒",
+"large_number.timestamp.time.gmt8": "现在是：北京时间(GMT+8) %3$s年%4$s月%5$s日，%6$s时%7$s分%8$s秒",
+"large_number.parse_timestamp.time": "解析结果：GMT%1$s%2$s %3$s年%4$s月%5$s日，%6$s时%7$s分%8$s秒",
+"large_number.parse_timestamp.time.gmt8": "解析结果：北京时间(GMT+8) %1$s年%2$s月%3$s日，%4$s时%5$s分%6$s秒",
+"large_number.quadratic_equation.tell.1": "方程: \"%1$sx²%2$s%3$sx%4$s%5$s=0\", ",
+"large_number.quadratic_equation.tell.2": "解得: x₁=%1$s, x₂=%2$s",
+"large_number.quadratic_equation.tell.3": "解得: x=%1$s",
+"large_number.quadratic_equation.tell.4": "解得: 无实数根",
+"large_number.quadratic_equation_double.tell.1": "方程: \"(%1$s)x²(%2$s%3$s)x%4$s%5$s=0\", 解得: x₁=%6$s, x₂=%7$s",
+"large_number.quadratic_equation_double.tell.2": "方程: \"(%1$s)x²(%2$s%3$s)x%4$s%5$s=0\", 解得: x₁=x₂=%6$s",
+"large_number.quadratic_equation_double.tell.3": "方程: \"(%1$s)x²(%2$s%3$s)x%4$s%5$s=0\", 解得: 无实数根",
+"large_number.cubic_equation,tell.1": "方程: \"(%1$s)x³(%2$s%3$s)x²(%4$s%5$s)x%6$s%7$s=0\", 解得: x=%8$s",
+"large_number.cubic_equation,tell.2": "方程: \"(%1$s)x³(%2$s%3$s)x²(%4$s%5$s)x%6$s%7$s=0\", 解得: x₁=%8$s, x₂=%9$s",
+"large_number.cubic_equation,tell.3": "方程: \"(%1$s)x³(%2$s%3$s)x²(%4$s%5$s)x%6$s%7$s=0\", 解得: x₁=%8$s, x₂=%9$s, x₃=%10$s"
+}
 ```
 
 　
@@ -173,11 +247,26 @@ x：storage large_number:math atan2_double.x
 
 ```
 输入[float，角度制]：storage large_number:math sin_cos_high_precision.input 0.0f
-输入范围：[-16777216, 16777216]
+输入范围：[-2147483647, 2147483647]
 
-输出
+double型输出
 正弦：storage large_number:math sin_cos_high_precision.sin
 余弦：storage large_number:math sin_cos_high_precision.cos
+
+记分板int型输出 (1000000000倍)
+正弦：#sin_high_precision int
+余弦：#cos_high_precision int
+```
+
+　
+
+#### [三角函数] 高精度正切
+
+```
+输入[float，角度制]：storage large_number:math tan_high_precision.input 0.0f
+输入范围：[-2147483647, 2147483647]
+
+输出：large_number:math tan_high_precision.output
 ```
 
 　
@@ -1105,6 +1194,25 @@ int数位显示：large_number:digital_display/digital_display_int
 
 　
 
+#### [小工具] HSL转RGB
+
+函数路径：large_number:hsl_to_rgb/start
+
+```
+输入：
+#hsl_to_rgb.h int
+#hsl_to_rgb.s int
+#hsl_to_rgb.l int
+输入范围：h是角度，范围为0~360；s和l是百分比，范围均为0~100。
+
+输出：
+#hsl_to_rgb.R int
+#hsl_to_rgb.G int
+#hsl_to_rgb.B int
+```
+
+　
+
 #### [小工具] 二维网格排列
 
 ```
@@ -1140,6 +1248,7 @@ int数位显示：large_number:digital_display/digital_display_int
 #color_wheel.output.R int
 #color_wheel.output.G int
 #color_wheel.output.B int
+注意：计算色相立方的颜色坐标时也要使用这三个值
 色相立方的粒子信息表：storage large_number:math color_wheel_color_cube_RGB
 
 显示色相立方：execute positioned x y z rotated x y run function large_number:color_wheel/in/particle/start
@@ -2018,14 +2127,16 @@ $$
 
 #### [阶乘-伽玛函数] 自然数的阶乘
 
-函数路径：large_number:gamma_function/fundamental_factorial/start
-
-输入范围为区间：[0,170]
+1.输出为int/double型格式：large_number:gamma_function/fundamental_factorial/start
 
 区间[0,12]的自然数的阶乘以int型输出，区间[13,170]的自然数的阶乘以double型输出。
 
+2.输出为万进制数组格式：large_number:gamma_function/fundamental_factorial/array/start
+
 ```
 输入：#natural_num.factorial.input int
+输入范围为区间：[0,170]
+
 输出：storage large_number:math natural_num_factorial
 ```
 
@@ -2067,6 +2178,23 @@ $$
 输入范围为区间：(-1, 170.6271]
 
 这里计算的是Γ(x+1)，主要用于计算实数的阶乘
+
+```
+输入[double]：storage large_number:math gamma_function.input
+输出：storage large_number:math gamma_function.output
+```
+
+　
+
+#### [阶乘-伽玛函数] 伽玛函数 - Robert H. Windschitl 方法
+
+函数路径：large_number:gamma_function/robert_h_windschitl/start
+
+Robert H. Windschitl在2002年提出的方法，其在十进制可获得有效数字八位数的精确度，已足以填满单精度浮点数的二进制有效数字24位：
+$$
+\Gamma(x+1)\approx \sqrt{\frac{2\pi}{x+1}}\left ( \frac{x+1}{\mathrm{e}}\sqrt{(x+1)\sinh{\left ( \frac{1}{x+1} \right ) }+\frac{1}{810(x+1)^6}} \right )^{x+1}
+$$
+由于数学库的浮点精度，实际上达不到这么多位有效数字，但在大多数情况下都比斯特林公式更准确。
 
 ```
 输入[double]：storage large_number:math gamma_function.input
@@ -2246,6 +2374,19 @@ $$
 ```
 输入：#vec_x int，#vec_y int，#vec_z int
 输出：#u int，#v int，#w int
+```
+
+　
+
+#### [线性代数] 单位四元数乘法
+
+函数路径：large_number:quaternion/ope/mul
+
+```
+10000倍输入：{#q1_x int, #q1_y int, #q1_z int, #q1_w int}   {#q2_x int, #q2_y int, #q2_z int, #q2_w int}
+q1*q2
+
+100000000倍输出：{#q3_x int, #q3_y int, #q3_z int, #q3_w int}
 ```
 
 　
@@ -2491,7 +2632,7 @@ $$
 
 运算符可接受 `+－*·/().E-^²` (加减乘除、括号、小数点、科学记数法、负号、幂运算，平方)。`·` 等价于`*` 。
 
-对于幂运算，整数幂是递归相乘，非整数幂是查表算法。对于除法，若被除数为1，则执行专门的取倒数算法。
+对于幂运算，整数幂是快速幂，非整数幂是查表算法。对于除法，若被除数为1，则执行专门的取倒数算法。
 
 为了在转化为逆波兰式的过程中区分减法与负数，`－` (全角减号)表示减法，`-` (半角减号)表示负数。
 
@@ -2501,29 +2642,31 @@ $$
 
 转换完成与计算完成均有提示。
 
-函数列表 (已支持37种函数) ：
+函数输入规则：
 
 > 每个函数和它的参数都必须单独放在一个括号里，支持复合函数。
 >
-> α、β和δ都是函数的参数，若参数为一个数字，则不应放在括号里，若参数不为一个数字，则应放在括号里。
+> α、β和δ都是函数的参数，若参数为单个数字/变量，则不应放在括号里，若参数不为单个数字/变量，则应放在括号里。
 >
-> 例如sin7+2应写成"(sin7)+2"，ln(2+9)·2-3应写成"(ln(2+9))·2－3"
+> 例如sin(7)+2应写成"(sin7)+2"，2ln(2+9)-3应写成"2·(ln(2+9))－3"
 
 ```
-函数名称：exp; sin; cos; arcsin; arccos; arctan; ln; √; Γ; ┕; ºLambertW; ¹LambertW; ||; sgn; []; [0]; —; ψ; Σ[1/n]n→; log; atan; nroot; eunorm₂; eunorm₃; >=; <=; ==; ≈≈; >/<; >-<; >>; <<; ≥≥; ≤≤; ºsinh; ºcosh; ºtanh
+函数列表 (已支持38种函数) ：
+exp; sin; cos; tan; arcsin; arccos; arctan; ln; √; Γ; ┕; ºLambertW; ¹LambertW; ||; sgn; []; [0]; —; ψ; Σ[1/n]n→; log; atan; nroot; eunorm₂; eunorm₃; >=; <=; ==; ≈≈; >/<; >-<; >>; <<; ≥≥; ≤≤; ºsinh; ºcosh; ºtanh
 
 介绍：
 
 一元运算
 expβ = e^β，指数运算，整数幂是递归相乘，非整数幂是查表算法。
-sinβ = sin(β) 弧度制，输入范围：[-292817.6585183, 292817.6585183]
-cosβ = cos(β) 弧度制，输入范围：[-292817.6585183, 292817.6585183]
+sinβ = sin(β) 弧度制，输入范围：[-37480660.2728, 37480660.2728]
+cosβ = cos(β) 弧度制，输入范围：[-37480660.2728, 37480660.2728]
+tanβ = tan(β) 弧度制，输入范围：[-37480660.2728, 37480660.2728]
 arcsinβ = arcsin(β) 弧度制
 arccosβ = arccos(β) 弧度制
 arctanβ = arctan(β) 弧度制
 lnβ = ln(β)，自然对数
 √β = √β，平方根
-Γβ = 伽玛函数，gamma(β)，输入范围为区间：(0, 171.6271]，对于整数是阶乘算法，非整数是斯特林公式。
+Γβ = 伽玛函数，gamma(β)，输入范围为区间：(0, 171.6271]
 ┕β = 逆伽玛函数，gamma(x)主分支的反函数，逆gamma(β)-1相当于阶乘的逆运算，输入范围：β≥𝜆，𝜆≈0.8856031944109。
 ºLambertWβ = LambertWº(β)，主分支，输入范围：[-1/e,∞)
 ¹LambertWβ = LambertW¹(β)，-1的分支，输入范围：[-1/e,0)
@@ -2541,7 +2684,7 @@ sgnβ = sgn(β)，符号函数
 二元运算
 αlogβ = 以α为底β的对数
 αatanβ = atan2(α,β) 弧度制
-αnrootβ = 对β开α次根
+αnrootβ = 对β开α次根，若α取值为3则自动调用立方根算法。
 αeunorm₂β = √(α²+β²)，二维向量(α,β)的欧氏范数，必须都是非负数，计算方法是三角函数法。
 α>/<β = 交换除，β除以α
 α>-<β = 交换减，β减α
@@ -2568,7 +2711,7 @@ sgnβ = sgn(β)，符号函数
 
 支持代入变量，解析时可自动把变量视为指定路径的数字。对只有变量存在的式子也可解析，例如计算["π"]会输出3.141592653589793
 
-目前支持的变量名：α; β; δ; ε; η; λ; μ; ξ; τ; ω; ｘ; ｙ; ｚ
+目前支持的变量名：α; β; δ; ε; η; λ; μ; ξ; ω; ｘ; ｙ; ｚ
 此处的ｘｙｚ是全角字母
 分别对应路径 (目标值只能是double)：
 α：storage large_number:math expression_evaluation_variables."α"
@@ -2579,13 +2722,14 @@ sgnβ = sgn(β)，符号函数
 λ：storage large_number:math expression_evaluation_variables."λ"
 μ：storage large_number:math expression_evaluation_variables."μ"
 ξ：storage large_number:math expression_evaluation_variables."ξ"
-τ：storage large_number:math expression_evaluation_variables."τ"
 ω：storage large_number:math expression_evaluation_variables."ω"
+
 ｘ：storage large_number:math expression_evaluation_variables."ｘ"
 ｙ：storage large_number:math expression_evaluation_variables."ｙ"
 ｚ：storage large_number:math expression_evaluation_variables."ｚ"
 
-支持输入数学常数符号，解析时自动替换为对应数值：π，ｅ，γ
+支持输入数学常数符号，解析时自动替换为对应数值：π，ｅ，γ，τ
+分别表示：圆周率，自然常数，欧拉常数，二倍的圆周率
 为了区分，此处应输入全角字母ｅ
 
 输出逆波兰式 (可直接用于解析求值)：storage large_number:math expression_evaluation.rev_polish_notation
@@ -2626,16 +2770,146 @@ sgnβ = sgn(β)，符号函数
 ```
 位数：set #ope_pi.digit int
 
-输出：storage large_number:pi_information pi
-是一个字符串列表，数位自动靠后对齐。是使用大数格式计算的，所以格式类似万进制数组。
+输出 (数位自动靠后对齐)：
+字符串列表格式：storage large_number:pi_information pi
+万进制数组格式：storage large_number:pi_information pi_iarray
 
 显示以下JSON文本可显示输出：
-[{"text":"[\u00A7e卡儿的数学库\u00A7r]\n圆周率π ["},{"score":{"name":"#ope_pi.digit","objective":"int"}},{"text":"位]：\n"},{"nbt":"pi[]","storage":"large_number:pi_information","separator":""}]
+{"translate":"large_number.ope_pi.tell","fallback":"[\u00A7e卡儿的数学库\u00A7r]\n圆周率π [%1$s位]：\n%2$s","with":[{"score":{"name":"#ope_pi.digit","objective":"int"}},{"nbt":"pi[]","storage":"large_number:pi_information","separator":""}]}
+```
 
-关于输出：
-1.为什么是列表？因为是用万进制数组计算的
-2.为什么是字符串？为了能显示每个万进制数字的前导0
-3.为什么不拼一起？因为拼一起要用递归+宏，那是额外的开销
+　
+
+#### [科学计算+粒子图形] 一元函数在[a,b]内的图像
+
+前置算法：表达式求值 - 科学计算
+
+函数表达式直接取 "表达式求值 - 科学计算" 解析出来的逆波兰式，取变量为ｘ
+
+绘制完成会在聊天框有提示。
+
+1. 单tick一次性画完
+
+```
+a (1000倍)：#function_graph_1.a int
+b (1000倍)：#function_graph_1.b int
+[a,b]区间不应超出函数实际允许的输入值范围
+
+步长 (1000倍)：#function_graph_1.step int
+
+计算坐标：function large_number:particle/function_graph_1/start
+
+输出相对坐标列表：storage large_number:math function_graph_1_Pos
+
+显示粒子：
+execute positioned x y z rotated x y run function large_number:particle/function_graph_1/particle
+旋转和位移的基点是(0,0)点
+
+显示模式：#function_graph_1.particle.mode int
+1是自变量为x，2是自变量为y
+```
+
+2. 每tick绘制若干个点
+
+从x=a绘制到x=b
+
+若在此期间执行粒子显示函数，会看到函数图像逐渐出现的动画
+
+```
+a (1000倍)：#function_graph_1.a int
+b (1000倍)：#function_graph_1.b int
+[a,b]区间不应超出函数实际允许的输入值范围
+
+步长 (1000倍)：#function_graph_1.step int
+
+计算坐标：
+需要tick执行：function large_number:particle/function_graph_1/different_steps/t
+单tick绘制的点数(不可小于1)：#function_graph_1.loops int
+开始信号：set #function_graph_1.start int 1
+
+输出相对坐标列表：storage large_number:math function_graph_1_Pos
+
+显示粒子：
+execute positioned x y z rotated x y run function large_number:particle/function_graph_1/particle
+旋转和位移的基点是(0,0)点
+
+显示模式：#function_graph_1.particle.mode int
+1是自变量为x，2是自变量为y
+```
+
+　
+
+#### [科学计算+粒子图形] 二元函数在矩形区域内的图像
+
+前置算法：表达式求值 - 科学计算
+
+函数表达式直接取 "表达式求值 - 科学计算" 解析出来的逆波兰式，取变量为ｘ和ｙ
+
+绘制完成会在聊天栏有提示
+
+1. 单tick一次性画完
+
+```
+x_min (1000倍)：#function_graph_2.x_min int
+x_max (1000倍)：#function_graph_2.x_max int
+y_min (1000倍)：#function_graph_2.y_min int
+y_max (1000倍)：#function_graph_2.y_max int
+矩形范围不应超出函数实际允许的输入值范围
+
+步长 (1000倍)：#function_graph_2.step int
+
+计算坐标：function large_number:particle/function_graph_2/start
+
+输出相对坐标列表：storage large_number:math function_graph_2_Pos
+
+显示粒子：
+execute positioned x y z rotated x y run function large_number:particle/function_graph_2/particle
+旋转和位移的基点是(0,0,0)点
+```
+
+2. 每tick绘制一条切面上的一元函数
+
+```
+x_min (1000倍)：#function_graph_2.x_min int
+x_max (1000倍)：#function_graph_2.x_max int
+y_min (1000倍)：#function_graph_2.y_min int
+y_max (1000倍)：#function_graph_2.y_max int
+矩形范围不应超出函数实际允许的输入值范围
+
+步长 (1000倍)：#function_graph_2.step int
+
+计算坐标：
+需要tick执行：function large_number:particle/function_graph_2/different_steps1/tick
+计算开始的信号：set #function_graph_2_Pos.tick_start int 1
+
+输出相对坐标列表：storage large_number:math function_graph_2_Pos
+
+显示粒子：
+execute positioned x y z rotated x y run function large_number:particle/function_graph_2/particle
+旋转和位移的基点是(0,0,0)点
+```
+
+3. 每tick绘制若干个点
+
+```
+x_min (1000倍)：#function_graph_2.x_min int
+x_max (1000倍)：#function_graph_2.x_max int
+y_min (1000倍)：#function_graph_2.y_min int
+y_max (1000倍)：#function_graph_2.y_max int
+矩形范围不应超出函数实际允许的输入值范围
+
+步长 (1000倍)：#function_graph_2.step int
+
+计算坐标：
+需要tick执行：function large_number:particle/function_graph_2/different_steps2/tick
+单tick绘制的点数(不可小于1)：#function_graph_2.loops int
+计算开始的信号：set #function_graph_2_Pos.tick_start_deff2 int 1
+
+输出相对坐标列表：storage large_number:math function_graph_2_Pos
+
+显示粒子：
+execute positioned x y z rotated x y run function large_number:particle/function_graph_2/particle
+旋转和位移的基点是(0,0,0)点
 ```
 
 　
@@ -2802,7 +3076,6 @@ $$
 ```
 被开方数：#conti_frac.sqrt.input int
 迭代次数：#conti_frac.sqrt.loops int
-约分：set #conti_frac.sqrt.reduction_fraction int 1
 显示连分数表达式：set #conti_frac.sqrt.tellraw int 1
 
 输出：
@@ -2951,6 +3224,24 @@ $$
 如果算完后此路径不存在，则表明计算量过大，超出了单tick的命令执行量，需要异步计算。
 ```
 
+3. 黎曼积分法 - 每tick计算n个小矩形
+
+需要tick执行：`function large_number:definite_integral/riemann_integral/different_steps/tick`
+
+求解完成会有提示
+
+```
+积分区域 下限[double]：storage large_number:math expression_evaluation.definite_integral.a 1.0
+积分区域 上限[double]：storage large_number:math expression_evaluation.definite_integral.b 2.0
+积分区间内小矩形的数量[int]：storage large_number:math expression_evaluation.definite_integral.dx_times 200
+取正整数，上限是1000000000，不宜太多，一般取100~500。
+
+单tick计算的小矩形数量(不可小于1)：#definite_integral.loops int
+开始信号：set ##definite_integral.different_steps.start int 1
+
+输出：storage large_number:math expression_evaluation.definite_integral.output
+```
+
 　
 
 #### [微积分] 曲线长度 - 一元函数在[a,b]内的图像长度
@@ -2961,7 +3252,7 @@ $$
 
 采用折线拟合的方法，只能处理连续函数
 
-函数表达式直接取 "表达式求值 - 科学计算" 解析出来的逆波兰式
+函数表达式直接取 "表达式求值 - 科学计算" 解析出来的逆波兰式，取变量为ｘ。
 
 ```
 区域 下限(double)：storage large_number:math expression_evaluation.definite_integral.a 2.0
@@ -3008,6 +3299,148 @@ $$
 
 　
 
+#### [微积分] 级数求和 - 数值方法
+
+前置算法：表达式求值 - 科学计算
+
+级数表达式直接取 "表达式求值 - 科学计算" 解析出来的逆波兰式，取被求和变量为ｘ
+
+求和开始与结束都会在聊天框有提示
+
+当心数值方法造成的浮点误差累积
+
+公式：
+$$
+\sum_{x=<min>}^{<max>}f(x)
+$$
+
+1. 对自然数求和
+
+需要tick执行：`function large_number:series_sum/tick`
+
+```
+求和起始值：#series_sum.min int
+求和结束值：#series_sum.max int
+求和步长(至少为1)：#series_sum.step int
+求和区间不应超出函数实际允许的输入值范围
+
+单tick求和项数(不可小于1)：#series_sum.loops int
+
+求和开始的信号：set #series_sum.start int 1
+
+输出：storage large_number:math series_sum_output
+
+显示以下JSON文本可看到求和进度：
+[{"score":{"name":"#temp_series_sum.loop","objective":"int"}},"/",{"score":{"name":"#series_sum.max","objective":"int"}}]
+```
+
+2. 对浮点数数列求和
+
+需要tick执行：`function large_number:series_sum/of_array/tick`
+
+```
+求和的目标数列[double列表]：storage large_number:math series_sum_of_array
+求和数列每一项的值不应超出函数实际允许的输入值范围
+
+单tick求和项数(不可小于1)：#series_sum.of_score.loops int
+
+求和开始的信号：set #series_sum.of_array.start int 1
+
+输出：storage large_number:math series_sum_output
+
+显示以下JSON文本可看到求和进度：
+[{"score":{"name":"#temp_series_sum.of_array.loop","objective":"int"}},"/",{"score":{"name":"#series_sum.of_score.max","objective":"int"}}]
+```
+
+　
+
+#### [傅里叶分析] 一元实函数的傅里叶级数展开
+
+前置算法：表达式求值 - 科学计算、定积分
+
+求解过程中会用到表达式求值和定积分运算相关的接口，注意数据保存。
+
+1. 函数展开为傅里叶级数
+
+公式：
+
+s(x)在周期P内的傅里叶展开式（n≥1）
+$$
+\begin{aligned}
+& A_0=\frac{1}{P}\int_{P}s(x)\ \mathrm{d}x \\
+& A_n=\frac{2}{P}\int_{P}s(x)\cos\left ( \frac{2\pi nx}{P} \right ) \ \mathrm{d}x \\
+& B_n=\frac{2}{P}\int_{P}s(x)\sin\left ( \frac{2\pi nx}{P} \right ) \ \mathrm{d}x \\
+& \\
+& s(x)\sim A_0+\sum_{n=1}^{\infty}\left ( A_n\cos\left ( \frac{2\pi nx}{P} \right )+B_n\sin\left ( \frac{2\pi nx}{P} \right )  \right )  
+\end{aligned}
+$$
+
+∫_P表示在周期P内的积分。
+
+```
+输入目标函数：data modify storage large_number:math fourier_series_numerical.input set value ""
+输入规则等同于 "表达式求值 - 科学计算"
+
+输入目标函数单个周期的两端的x值[double]：
+storage large_number:math fourier_series_numerical.a
+storage large_number:math fourier_series_numerical.b
+
+因为是采用了多tick计算定积分的算法，所以需要tick执行：function large_number:fourier_series_numerical/tick
+
+定积分的积分区间内小矩形的数量[int]：storage large_number:math expression_evaluation.definite_integral.dx_times
+定积分的单tick计算小矩形的数量(不可小于1)：#definite_integral.loops int
+
+展开的级数项数[int]：storage large_number:math fourier_series_numerical.items
+范围为1~15
+
+文本播报模式：#fourier_series_numerical.tell_mode int
+1为开启所有，2为仅开启开始和结束提示语，为其他值则无提示
+
+开始计算的信号：set #temp_fourier_series_numerical.tick.start int 0
+计算完成的信号：此记分板值为-7
+
+输出级数系数：
+A0：storage large_number:math fourier_series_numerical.function_a0
+A1~A15(第一项是A1，第二项是A2，以此类推)：storage large_number:math fourier_series_numerical.function_a
+B1~B15：storage large_number:math fourier_series_numerical.function_b
+
+输出级数表达式：storage large_number:math fourier_series_numerical.expression
+此表达式符合"表达式求值 - 科学计算"模块里定义的表达式规则，因此可直接用命令输入"表达式求值 - 科学计算"模块进行计算，但不推荐这样计算级数值。
+```
+
+2. 计算展开后的傅里叶级数值：large_number:fourier_series_numerical/ope/start
+
+因为傅里叶级数里只包含sin和cos函数，因此此算法专门被设计用来快速计算傅里叶级数值，比常规的表达式求值要快
+
+```
+输入[double]：storage large_number:math fourier_series_numerical.x
+输出[double]：storage large_number:math fourier_series_numerical.expression_value
+```
+
+3. 傅里叶级数在[a,b]区间的图像 - 多tick绘制法
+
+需要tick执行：`function large_number:fourier_series_numerical/particle/different_steps/tick`
+
+```
+a (1000倍)：#fourier_series_numerical_particle.a int
+b (1000倍)：#fourier_series_numerical_particle.b int
+步长 (1000倍)：#fourier_series_numerical_particle.step int
+单tick递归次数(不可小于1)：#fourier_series_numerical_particle.loops int
+
+开始信号：set #fourier_series_numerical_particle.start int 1
+
+从x=a绘制到x=b，绘制完成会在聊天框有提示
+若在此期间执行粒子显示函数，会看到函数图像逐渐出现的动画
+
+输出相对坐标列表：storage large_number:math fourier_series_numerical_particle_Pos
+
+显示粒子：
+execute positioned x y z rotated x y run function large_number:fourier_series_numerical/particle/particle
+旋转和位移的基点是(0,0)点
+```
+
+　
+
 #### [粒子图形] 圆
 
 ```
@@ -3029,13 +3462,17 @@ execute positioned x y z rotated x y run function large_number:particle/3d_ar_ro
 执行朝向就是圆的朝向，执行位置就是圆的原点
 ```
 
-```
-把圆染色成色环：function large_number:particle/rainbow_circle/start
+　
 
+#### [粒子图形] 把圆染色成色环
+
+函数路径：large_number:particle/rainbow_circle/start
+
+```
 输出颜色列表：storage large_number:math rainbow_circle_color
 
 显示染色后的圆：
-execute positioned x y z rotated x y run function large_number:particle/rainbow_circle/particle.macro1
+execute positioned x y z rotated x y run function large_number:particle/rainbow_circle/particle
 
 通过旋转颜色列表可以实现霓虹灯那样的轮转闪烁效果，这是一个例子：
 初始化：
@@ -3340,6 +3777,8 @@ i
 =\frac{n!}{i!(n-i)!}
 $$
 
+1. 单tick绘制法
+
 ```
 输入：large_number:math bezier_curve_N_input []
 按顺序输入各个控制点的三维坐标，阶数=点数-1
@@ -3349,6 +3788,29 @@ $$
 
 计算坐标：function large_number:particle/bezier_curve_n/start
 解析完成会有提示
+
+输出相对坐标列表：
+storage large_number:math bezier_curve_n_Pos
+阶数：#bezier_curve_N.order int
+
+显示粒子：execute positioned x y z rotated x y run function large_number:particle/bezier_curve_n/particle
+传入执行位置和执行朝向，位移和旋转的基点是曲线的第一个点
+```
+
+2. 多tick绘制法
+
+```
+输入：large_number:math bezier_curve_N_input []
+按顺序输入各个控制点的三维坐标，阶数=点数-1
+支持1~33阶
+
+一万倍输入t的步长：#bezier_curve_N.t.size int
+
+计算坐标：
+单tick绘制几个点(不可小于1)：#bezier_curve_n.diff_loops int
+开始信号：set #bezier_curve_n.diff_start int 1
+需要tick执行：function large_number:particle/bezier_curve_n/different_steps/tick
+解析开始与完成都会有提示
 
 输出相对坐标列表：
 storage large_number:math bezier_curve_n_Pos
