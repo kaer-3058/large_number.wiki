@@ -1,4 +1,4 @@
-## 卡儿的数学库 v.1.18
+## 卡儿的数学库 v.1.19
 
 - [English]()
 
@@ -14,7 +14,9 @@
 
 存档文件夹下<u>data</u>文件夹里的<u>command_storage_large_number.dat</u>文件便是本数据包产生的所有storage数据存储的位置。
 
-推荐设置：`gamerule maxCommandChainLength 2147483647`，`gamerule maxCommandForkCount 2147483647`
+由于浮点误差和方法误差的存在，数值计算的特性之一就是容易出现误判导致结果错误。本人精力有限，还请用户如有发现计算错误及时向我报告。
+
+由于mcfunction特有的性能紧张，本算法库只对正确的输入负责。因算法定义域问题导致无穷递归、数值错误等，需要用户自行斟酌输入。
 
 　
 
@@ -22,11 +24,17 @@
 
 它集结了我近年来学习MC命令和高等数学的成果，在MC函数宏时代下发展出来的一个库。
 
-一开始是为了解决用MC命令扣除玩家的前N级经验。
+一开始是做超级锻造台时，为了解决用MC命令扣除玩家的前N级经验。
 
 我做这个库的意图就是为了让mcf的开发多一种可依赖的库。不再让开发者一想到mcf没有原生的数学运算就感到无从下手。
 
-本数学库搭载了最先进最强大的数值计算系统，为MC数据包建立了科学计算方面的业界顶级的数学前置库。让看到本数据包的人都不禁感叹一声：“MC数据包居然可以做到这样”。拥有几乎完备的命令接口，可以说你能想到的数值计算的需求这里都有。
+本数学库搭载了最先进最强大的数值计算系统，为MC数据包建立了科学计算方面的业界顶级的数学前置库。包含了四万多条命令，拥有几乎完备的命令接口。可以说你能想到的数值计算的需求这里都有。
+
+目前包含了24个大类：三角函数、整数四则、数组四则、浮点四则、浮点运算、开方、开立方、测距、小工具、几何、列表、概率、数理、指数函数、对数函数、阶乘-伽玛函数、线性代数、科学计算、科学计算+粒子图形、特殊函数、数论、微积分、傅里叶分析、粒子图形。
+
+从2023年8月第一个版本诞生，本数学库已开发了一年半多的时日。我把我几乎所有的业余时间都投入到了开发这个库里。它诞生时还叫大数运算。2024年1月1日发布了v.1.6版本，正式把中文名定为"卡儿的数学库"，但命名空间仍沿用了"large_number"。
+
+我就是要做别人不会做的事，这样再有人踏入这片区域时，不会再感叹这里是一片蛮荒。显然我的努力已经有了成效，大家以前在畅想的在MC里做科学计算，如今都已经成为了现实。在github用中文搜索mcfunction语言的自然对数、科学计算会搜到我的东西，我就是这方面的先行者。
 
 　
 
@@ -42,14 +50,26 @@ https://github.com/kaer-3058/large_number/wiki/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF
 
 　
 
+#### 数学库介绍图
+
+![](https://s21.ax1x.com/2024/11/13/pAgGp5Q.jpg)
+
+　
+
+#### 函数图像
+
+![](https://s21.ax1x.com/2024/11/30/pA5xX9O.jpg)
+
+　
+
 #### 本数据包唯一标识符
 
 ```
-storage large_number:const version
-当前内容是："large_number v.1.18"
+标识符：data get storage large_number:const version
+当前内容是："large_number v.1.19"
 
-协议版本：#k.la.version const
-当前为：1018
+协议版本：scoreboard players get #k.la.version const
+当前为：1019
 ```
 
 　
@@ -59,16 +79,19 @@ storage large_number:const version
 这些常数仅用于方便取值，修改它们并不会改变本数学库里的任何算法。本数学库引用常数的方式是直接在算法里写死。
 
 ```
-圆周率 π：storage large_number:const "π"
-自然常数 e：storage large_number:const "e"
-欧拉常数 γ：storage large_number:const "γ"
-黄金比例 φ：storage large_number:const "φ"
-非数 NaN：storage large_number:math buffer_NaN
+圆周率 π：data get storage large_number:const "π"
+自然常数 e：data get storage large_number:const "e"
+欧拉常数 γ：data get storage large_number:const "γ"
+黄金比例 φ：data get storage large_number:const "φ"
+非数 NaN：data get storage large_number:math buffer_NaN
 
-二倍的圆周率 τ：storage large_number:const "τ"
-double的最小值：storage large_number:const double_min
-double的最大值：storage large_number:const double_max
-double的绝对值的最小值：storage large_number:const double_abs_min
+二倍的圆周率 τ：data get storage large_number:const "τ"
+double的最小值：data get storage large_number:const double_min
+double的最大值：data get storage large_number:const double_max
+double的绝对值的最小值：data get storage large_number:const double_abs_min
+
+无穷大[double]：data get storage large_number:const infinityd
+无穷大[float]：data get storage large_number:const infinityf
 ```
 
 　
@@ -91,7 +114,7 @@ double的绝对值的最小值：storage large_number:const double_abs_min
 "large_number.fourier_series_numerical.diff_start": "\u00A77\u00A7o傅里叶级数：%1$s\u00A77\u00A7o的积分开始计算",
 "large_number.fourier_series_numerical.diff_end": "\u00A77\u00A7o傅里叶级数：%1$s\u00A77\u00A7o的积分求解完成",
 "large_number.fourier_series_numerical.ope.end": "\u00A77\u00A7o傅里叶级数值计算完成",
-"large_number.gamma_function_recursion_database.command_times": "已执行函数large_number: gamma_function/recursion/database里的1008条命令，录入了\u00A7e1007\u00A7r条数据",
+"large_number.gamma_function_recursion_database.command_times": "已执行函数large_number:gamma_function/recursion/database里的10002条命令，录入了\u00A7e10001\u00A7f条数据",
 "large_number.ln_database.command_times": "已执行函数large_number: ln/ln_database中的10001条命令，录入了\u00A7e10000\u00A7r条数据",
 "large_number.database_uninstall": "\u00A77\u00A7o数据库卸载成功",
 "large_number.ope_pi.diff_start": "[圆周率 π]：开始分步计算圆周率...",
@@ -108,6 +131,11 @@ double的绝对值的最小值：storage large_number:const double_abs_min
 "large_number.function_graph_2.diff_end": "\u00A77\u00A7o二元函数图像绘制完成",
 "large_number.holographic_projection.end": "\u00A77\u00A7o全息粒子投影：扫描完成！",
 "large_number.timestamp_database.command_times": "已执行函数large_number:timestamp/database中的66条命令，录入了\u00A7e65\u00A7r条数据",
+"large_number.newton.s_method.end": "\u00A77\u00A7o牛顿迭代法计算完成",
+"large_number.parametric_equation_particle.to_rev_polish_notation.end": "\u00A77\u00A7o参数方程：表达式转换完成",
+"large_number.parametric_equation_particle.ope.end": "\u00A77\u00A7o参数方程：图像绘制完成",
+"large_number.implicit.start": "\u00A77\u00A7o隐式方程图像开始绘制",
+"large_number.implicit.end": "\u00A77\u00A7o隐式方程图像绘制完成",
 
 "large_number.timestamp.time": "现在是：GMT%1$s%2$s %3$s年%4$s月%5$s日，%6$s时%7$s分%8$s秒",
 "large_number.timestamp.time.gmt8": "现在是：北京时间(GMT+8) %3$s年%4$s月%5$s日，%6$s时%7$s分%8$s秒",
@@ -120,19 +148,31 @@ double的绝对值的最小值：storage large_number:const double_abs_min
 "large_number.quadratic_equation_double.tell.1": "方程: \"(%1$s)x²(%2$s%3$s)x%4$s%5$s=0\", 解得: x₁=%6$s, x₂=%7$s",
 "large_number.quadratic_equation_double.tell.2": "方程: \"(%1$s)x²(%2$s%3$s)x%4$s%5$s=0\", 解得: x₁=x₂=%6$s",
 "large_number.quadratic_equation_double.tell.3": "方程: \"(%1$s)x²(%2$s%3$s)x%4$s%5$s=0\", 解得: 无实数根",
-"large_number.cubic_equation,tell.1": "方程: \"(%1$s)x³(%2$s%3$s)x²(%4$s%5$s)x%6$s%7$s=0\", 解得: x=%8$s",
-"large_number.cubic_equation,tell.2": "方程: \"(%1$s)x³(%2$s%3$s)x²(%4$s%5$s)x%6$s%7$s=0\", 解得: x₁=%8$s, x₂=%9$s",
-"large_number.cubic_equation,tell.3": "方程: \"(%1$s)x³(%2$s%3$s)x²(%4$s%5$s)x%6$s%7$s=0\", 解得: x₁=%8$s, x₂=%9$s, x₃=%10$s"
+"large_number.cubic_equation,tell.1": "方程: \"(%1$s)x³+(%2$s)x²+(%3$s)x+(%4$s)=0\", 解得: x=%5$s",
+"large_number.cubic_equation,tell.2": "方程: \"(%1$s)x³+(%2$s)x²+(%3$s)x+(%4$s)=0\", 解得: x₁=%5$s, x₂=%6$s",
+"large_number.cubic_equation,tell.3": "方程: \"(%1$s)x³+(%2$s)x²+(%3$s)x+(%4$s)=0\", 解得: x₁=%5$s, x₂=%6$s, x₃=%7$s"
 }
 ```
 
 　
 
-#### 需要用户自行载入的表格
+#### 全局设置项
 
-单个存档只需载入一次
+在计算时默认用户已设置好。
 
 ```
+游戏规则：
+单tick内最大命令执行数(单位:条)：gamerule maxCommandChainLength 2147483647
+“execute as”等命令可以使用的上下文数量最大值：gamerule maxCommandForkCount 2147483647
+
+文本播报：
+数学库内所有在聊天栏自动播报的文本的开关：scoreboard players set #large_number.all_tellraw_set int 1
+设置为1表示关闭，此记分板分数不为1则开启，默认开启
+
+
+表格载入：
+单个存档只需载入一次。
+
 e^x的前置库(指数算法的基础)：
 载入：function large_number:exp_e.x/database
 卸载：data remove storage large_number:exp database
@@ -144,29 +184,27 @@ ln的初始数据库：
 高精度三角函数的数据库：
 载入：function large_number:math_trifs/sin_cos_high_precision/database
 卸载：function large_number:math_trifs/sin_cos_high_precision/uninstall_databse
+
+伽玛函数递推公式的前置库：
+载入：function large_number:gamma_function/recursion/database
+卸载：data remove storage large_number:math gamma_databse
 ```
-
-　
-
-#### 数学库介绍图
-
-![](https://s21.ax1x.com/2024/11/13/pAgGp5Q.jpg)
-
-　
-
-#### 函数图像
-
-![](https://s21.ax1x.com/2024/11/30/pA5xX9O.jpg)
 
 　
 
 #### [三角函数] 六个基本三角函数
 
 ```
-输入[float]：entity b09e-44-fded-6-efa5ffffef64 Rotation[0]
+输入[float]：data modify entity b09e-44-fded-6-efa5ffffef64 Rotation[0] set value 0.0f
 计算：function large_number:math_trifs/_of_entity
 
-输出：#sin int，#cos int，#tan int，#cot int，#sec int，#csc int
+输出：
+scoreboard players get #sin int
+scoreboard players get #cos int
+scoreboard players get #tan int
+scoreboard players get #cot int
+scoreboard players get #sec int
+scoreboard players get #csc int
 ```
 
 　
@@ -174,30 +212,45 @@ ln的初始数据库：
 #### [三角函数] 正弦与余弦
 
 ```
-输入[float]：entity b09e-44-fded-6-efa5ffffef64 Rotation[0]
+输入[float]：data modify entity b09e-44-fded-6-efa5ffffef64 Rotation[0] set value 0.0f
 
 计算：execute as b09e-44-fded-6-efa5ffffef64 rotated as @s rotated ~ 0.0 positioned .0 .0 .0 run tp @s ^1.0 ^ ^ ~ ~
 
-sin：entity b09e-44-fded-6-efa5ffffef64 Pos[2]
+sin：data get entity b09e-44-fded-6-efa5ffffef64 Pos[2]
 
-cos：entity b09e-44-fded-6-efa5ffffef64 Pos[0]
+cos：data get entity b09e-44-fded-6-efa5ffffef64 Pos[0]
 ```
 
 　
 
 #### [三角函数] 反正弦与反余弦
 
-反正弦：large_number:math_trifs/arcsin
-
-反余弦：large_number:math_trifs/arccos
-
 公式：`arcsin(x)=atan2(x,√(1-x²))`，`arccos(x)=atan2(√(1-x²),x)`
 
+1. 四位精度
+
 ```
-输入：#arcsin_cos.input int
+输入：scoreboard players set #arcsin_cos.input int 0
 放大一万倍输入，输入范围：[-10000,10000]
 
-输出 (角度，放大一万倍)：#arcsin_cos.output int
+计算：
+反正弦：function large_number:math_trifs/arcsin
+反余弦：function large_number:math_trifs/arccos
+
+输出 (角度，放大一万倍)：scoreboard players get #arcsin_cos.output int
+```
+
+2. 高精度
+
+```
+输入[double]：data modify storage large_number:math arcsin_cos_high_precision.input set value 1.0
+输入范围：[-1,1]
+
+计算：
+反正弦：function large_number:math_trifs/arcsin_hp/start
+反余弦：function large_number:math_trifs/arccos_hp/start
+
+输出 (角度)：data get storage large_number:math arcsin_cos_high_precision.output
 ```
 
 　
@@ -207,12 +260,12 @@ cos：entity b09e-44-fded-6-efa5ffffef64 Pos[0]
 公式：`arctan(x)=atan2(x,1)`
 
 ```
-输入[浮点数]：storage large_number:math arctan.input
+输入[浮点数]：data modify storage large_number:math arctan.input set value 0.0
 输入可以是double或float，输出的是float
 
-计算：execute as b09e-44-fded-6-efa5ffffef64 positioned .0 .0 .0 run function large_number:math_trifs/arctan/start with storage large_number:math arctan
+计算：execute as b09e-44-fded-6-efa5ffffef64 positioned .0 .0 .0 run function large_number:math_trifs/arctan/start
 
-输出 (角度)：storage large_number:math arctan.output
+输出 (角度)：data get storage large_number:math arctan.output
 ```
 
 　
@@ -221,22 +274,29 @@ cos：entity b09e-44-fded-6-efa5ffffef64 Pos[0]
 
 公式：atan2d(y,x)
 
-1.数据来自记分板：`execute as b09e-44-fded-6-efa5ffffef64 run function large_number:math_trifs/atan2`
+1.数据来自记分板：
 
 ```
-输入：#y int，#x int
-输出 (角度，放大一万倍)：#atan2d int
+输入：
+scoreboard players set #y int 0
+scoreboard players set #x int 0
+
+计算：execute as b09e-44-fded-6-efa5ffffef64 run function large_number:math_trifs/atan2
+
+输出 (角度，放大一万倍)：scoreboard players get #atan2d int
 ```
 
-2.数据来自nbt：`execute as b09e-44-fded-6-efa5ffffef64 positioned .0 .0 .0 run function large_number:math_trifs/atan2_double/start with storage large_number:math atan2_double`
+2.数据来自nbt：
 
 ```
 输入[浮点数]：
-y：storage large_number:math atan2_double.y
-x：storage large_number:math atan2_double.x
+y：data modify storage large_number:math atan2_double.y set value 0.0
+x：data modify storage large_number:math atan2_double.x set value 0.0
 输入可以是double或float，输出的是float
 
-输出 (角度)：storage large_number:math atan2_double.output
+计算：execute as b09e-44-fded-6-efa5ffffef64 positioned .0 .0 .0 run function large_number:math_trifs/atan2_double/start
+
+输出 (角度)：data get storage large_number:math atan2_double.output
 ```
 
 　
@@ -245,17 +305,21 @@ x：storage large_number:math atan2_double.x
 
 查表+三角函数和角公式，因此正弦和余弦是一起计算的
 
+原理见：https://www.zhihu.com/question/31398449/answer/2449234079?utm_psn=1864367937521082368
+
 ```
-输入[float，角度制]：storage large_number:math sin_cos_high_precision.input 0.0f
+输入[float，角度制]：data modify storage large_number:math sin_cos_high_precision.input set value 0.0f
 输入范围：[-2147483647, 2147483647]
 
+计算：function large_number:math_trifs/sin_cos_high_precision/start
+
 double型输出
-正弦：storage large_number:math sin_cos_high_precision.sin
-余弦：storage large_number:math sin_cos_high_precision.cos
+正弦：data get storage large_number:math sin_cos_high_precision.sin
+余弦：data get storage large_number:math sin_cos_high_precision.cos
 
 记分板int型输出 (1000000000倍)
-正弦：#sin_high_precision int
-余弦：#cos_high_precision int
+正弦：scoreboard players get #sin_high_precision int
+余弦：scoreboard players get #cos_high_precision int
 ```
 
 　
@@ -263,29 +327,30 @@ double型输出
 #### [三角函数] 高精度正切
 
 ```
-输入[float，角度制]：storage large_number:math tan_high_precision.input 0.0f
+输入[float，角度制]：data modify storage large_number:math tan_high_precision.input set value 0.0f
 输入范围：[-2147483647, 2147483647]
 
-输出：large_number:math tan_high_precision.output
+计算：function large_number:math_trifs/tan_high_precision/start
+
+输出：data get storage large_number:math tan_high_precision.output
 ```
 
 　
 
 #### [整数四则] 整数除法
 
-4位有效数字：large_number:division/int_4decimal/start
-
-8位有效数字：large_number:division/int_8decimal/start
-
-12位有效数字：large_number:division/int_12decimal/start
-
 作为浮点除法的推广，虽然可接受全int，但实际上只取被除数和除数的前八位
 
 ```
-被除数：#int_+decimal.input1 int
-除数：#int_+decimal.input2 int
+被除数：scoreboard players set #int_+decimal.input1 int 1
+除数：scoreboard players set #int_+decimal.input2 int 1
 
-商：storage large_number:math int_more_decimal_out
+计算：
+4位有效数字：function large_number:division/int_4decimal/start
+8位有效数字：function large_number:division/int_8decimal/start
+12位有效数字：function large_number:division/int_12decimal/start
+
+商：data get storage large_number:math int_more_decimal_out
 ```
 
 　
@@ -293,49 +358,59 @@ double型输出
 #### [整数四则] 对整数进行任意倍乘
 
 ```
-输入整数：storage large_number:math int_mul_by_n.input_int
+输入整数：data modify storage large_number:math int_mul_by_n.input_int set value 0
 输入的"整数"可以为非整数，但会按照整数来处理，向下取整并把范围钳制在整型范围内
 
-输入倍率：storage large_number:math int_mul_by_n.input_n
+输入倍率：data modify storage large_number:math int_mul_by_n.input_n set value 0.0
 输入的"倍率"可以为任何数值，但计算时会忽略数据单位并转化为double型
 
-要输出的数据类型：storage large_number:math int_mul_by_n.data_type "double"
+要输出的数据类型：data modify storage large_number:math int_mul_by_n.data_type set value "double"
 可选的数据类型："byte"、"float"、"double"、"short"、"int"、"long"
 
 计算：function large_number:int_mul_by_n/start
 
-输出：storage large_number:math int_mul_by_n.output
+输出：data get storage large_number:math int_mul_by_n.output
 ```
 
 　
 
-#### [数组四则] 整型数字拆分为数组
+#### [数组四则] 整型数字拆分为万进制数组
 
 ```
-输入：input int
+输入：scoreboard players set input int 1
 计算：function large_number:cut_math_to_list
 
-输出：#sign int (符号)，#1st int，#2nd int，#3rd int
+输出：
+符号：scoreboard players get #sign int
+十亿位~亿位：scoreboard players get #1st int
+千万位~万位：scoreboard players get #2nd int
+千位~个位：scoreboard players get #3rd int
 ```
 
 　
 
 #### [数组四则] 任意整型数字相乘
 
-1.数组相乘法：large_number:int_int_multiply
+1.数组相乘法：
 
 ```
-因数1：input int
-因数2：input.2 int
-积[万进制数组]：storage large_number:math int_int_multiply.output
+因数1：scoreboard players set input int 1
+因数2：scoreboard players set input.2 int 1
+
+计算：function large_number:int_int_multiply
+
+积[万进制数组]：data get storage large_number:math int_int_multiply.output
 ```
 
-2.函数宏乘法：large_number:int_mul2/start
+2.函数宏乘法：
 
 ```
-因数1：#input1 int
-因数2：#input2 int
-积[long型]：storage large_number:math int_mult2_out
+因数1：scoreboard players set #input1 int 1
+因数2：scoreboard players set #input2 int 1
+
+计算：function large_number:int_mul2/start
+
+积[long型]：data get storage large_number:math int_mult2_out
 ```
 
 　
@@ -343,10 +418,10 @@ double型输出
 #### [数组四则] 任意整型数字平方
 
 ```
-输入：input int
+输入：scoreboard players set input int 1
 计算：function large_number:int_square
 
-输出：storage large_number:math int_squ
+输出：data get storage large_number:math int_squ
 ```
 
 　
@@ -354,11 +429,12 @@ double型输出
 #### [数组四则] 大数加法
 
 ```
-加数1：storage large_number:math addition.input1 [I;0,0,0]
-加数2：storage large_number:math addition.input2 [I;0,0,0]
+加数1[万进制int数组]：data modify storage large_number:math addition.input1 set value [I;0,0,0]
+加数2[万进制int数组]：data modify storage large_number:math addition.input2 set value [I;0,0,0]
 计算：function large_number:addition/start
+数组里只能有三个数
 
-和：storage large_number:math addition.output
+和：data get storage large_number:math addition.output
 ```
 
 　
@@ -366,11 +442,12 @@ double型输出
 #### [数组四则] 大数减法
 
 ```
-被减数：storage large_number:math subtraction.input1 [I;0,0,0,0]
-减数：storage large_number:math subtraction.input2 [I;0,0,0,0]
+被减数[万进制int数组]：data modify storage large_number:math subtraction.input1 set value [I;0,0,0,0]
+减数[万进制int数组]：data modify storage large_number:math subtraction.input2 set value [I;0,0,0,0]
 计算：function large_number:subtraction/start
+数组里只能有四个数
 
-差：storage large_number:math subtraction.output
+差：data get storage large_number:math subtraction.output
 ```
 
 　
@@ -378,11 +455,12 @@ double型输出
 #### [数组四则] 12位数字相乘
 
 ```
-因数1：storage large_number:math 1we_multiply.input1 [I;0,0,0]
-因数2：storage large_number:math 1we_multiply.input2 [I;0,0,0]
+因数1[万进制int数组]：data modify storage large_number:math 1we_multiply.input1 set value [I;0,0,0]
+因数2[万进制int数组]：data modify storage large_number:math 1we_multiply.input2 set value [I;0,0,0]
 计算：function large_number:1we_multiply
+数组里只能有三个数
 
-积：storage large_number:math 1we_multiply.output
+积：data get storage large_number:math 1we_multiply.output
 ```
 
 　
@@ -390,10 +468,11 @@ double型输出
 #### [数组四则] 12位数字平方
 
 ```
-输入：storage large_number:math 1we_squ.input [I;0,0,0]
+输入[万进制int数组]：data modify storage large_number:math 1we_squ.input set value [I;0,0,0]
 计算：function large_number:1we_square
+数组里只能有三个数
 
-输出：storage large_number:math 1we_squ.output
+输出：data get storage large_number:math 1we_squ.output
 ```
 
 　
@@ -401,13 +480,14 @@ double型输出
 #### [数组四则] 无穷位数字相乘
 
 ```
-因数1：storage large_number:math Infinite_digit_multiply.input1 [I;0,0]
-因数2：storage large_number:math Infinite_digit_multiply.input2 [I;0,0]
+因数1[万进制int数组]：data modify storage large_number:math Infinite_digit_multiply.input1 set value [I;0,0]
+因数2[万进制int数组]：data modify storage large_number:math Infinite_digit_multiply.input2 set value [I;0,0]
 输入格式：因数必须为万进制int数组，且数组元素全都是非负数。因数的数组可以含有很多个数。
+计算消耗会随着输入的数组的长度线性增长。
 
 计算：function large_number:infinite_digit_multiply/start
 
-输出：storage large_number:math Infinite_digit_multiply.output
+输出：data get storage large_number:math Infinite_digit_multiply.output
 ```
 
 　
@@ -703,6 +783,24 @@ set #float_exp int 23
 ```
 输入[浮点数]：storage large_number:math float_reciprocal.input
 输出：storage large_number:math float_reciprocal.output
+```
+
+　
+
+#### [浮点四则] 快速估计浮点数的倒数
+
+算法发明人：逆天神域服务器
+
+```
+输入[double]：storage large_number:math fast_float_reciprocal.input 0.0
+
+波动精度：#fast_float_reciprocal.1Ea int
+可取-6~0。
+根据我的测试：对于小于1的值，精度调到-3左右更准确。而对于大于1的值，精度调到-3就不行了，精度是0到-2。
+
+执行：execute as b09e-44-fded-6-efa5ffffef64 run function large_number:division/fast_float_reciprocal/start
+
+输出：storage large_number:math fast_float_reciprocal.output
 ```
 
 　
@@ -1070,13 +1168,31 @@ int数位显示：large_number:digital_display/digital_display_int
 
 #### [小工具] UUID数组转为带连字符的16进制
 
-函数路径：large_number:uuid_list_for_hyphen/start
-
 例如：[I; 30583058, 20172024, 31415926, -3059] 转为 "01d2a912-0133-ccf8-01df-5e76fffff40d"
+
+算术法：
+
+函数路径：large_number:uuid_list_for_hyphen/start
 
 ```
 输入：storage large_number:math uuid_list_for_hyphen.input [I;0,0,0,0]
 输出：storage large_number:math uuid_list_for_hyphen.output
+```
+
+实体法：
+
+利用物品实体进行转换，需要uuid数组对应的实体处于加载状态且必须存活
+
+```
+输入：entity 563adc0-fffd-c986-fd14-59f186a8aaa Thrower
+
+执行：execute as 563adc0-fffd-c986-fd14-59f186a8aaa on origin run function large_number:uuid_list_for_hyphen/as_item/start
+
+输出：
+UUID：storage large_number:math uuid_list_for_hyphen_out.insertion
+若输入的uuid数组对应玩家，则此项为玩家名
+
+实体类型：storage large_number:math uuid_list_for_hyphen_out.type
 ```
 
 　
@@ -1298,6 +1414,8 @@ int数位显示：large_number:digital_display/digital_display_int
 
 #### [小工具] 快速视线追踪
 
+算法发明人：Ethan
+
 ```
 创建一个函数a，内写：
 tag @s add large_number.fast_raycast
@@ -1323,6 +1441,21 @@ tp .0 .0 .0
 一个案例：`execute at <实体> anchored eyes run function large_number:fast_ray/start`
 
 视追捕捉到的实体会发光
+
+　
+
+#### [小工具] 计算日月高度角
+
+函数路径：large_number:sun_altitude_angle/start
+
+输入一天中的时间，输出太阳的角度 (为了精度，角度乘以了100000)。如果太阳的角度为0，则太阳位于正东方向；如果角度为90，太阳位于正北方向，依此类推。而月亮的位置与太阳相反（即月亮的角度 = 360 - 太阳的角度）。
+
+```
+输入[时间]：#sun_altitude_angle.input int
+就是/time query daytime 获得的时间
+
+输出角度(放大100000倍)：#sun_altitude_angle.output int
+```
 
 　
 
@@ -1538,6 +1671,21 @@ double排序
 
 输入：storage large_number:math string_dictionary_order_basic.input
 输出：storage large_number:math string_dictionary_order_basic.output
+```
+
+　
+
+#### [列表] double点列排序
+
+一\~三维点列排序 - 冒泡排序法 - 正序：large_number:list_operation/sort/double_point2_ascending_order/start
+
+```
+输入[double点列]：storage large_number:math sort_double_point2.input [[1.0,4.0],[2.0,2.5]]
+
+以点的第几个元素为排序基准：#sort_double_point2.mode int
+范围：0~2
+
+输出：storage large_number:math sort_double_point2.output
 ```
 
 　
@@ -1909,7 +2057,7 @@ e是自然对数的底，是一个无理数，e ≈2.718281828459045
 输出：storage large_number:math exp_e^x.output
 ```
 
-2. 任意正数的幂：large_number:exp_any/start
+2. 实数幂：large_number:exp_any/start
 
 
 公式：`a^b = e^(b*ln(a))` 。
@@ -1920,7 +2068,8 @@ e是自然对数的底，是一个无理数，e ≈2.718281828459045
 输入[double]：
 底数：storage large_number:math exp_any.input.base
 指数：storage large_number:math exp_any.input.expon
-指数范围：[0,2147483647]
+指数范围：[-2147483647,2147483647]
+对于正底数，范围内的任意指数皆可计算；对于负底数，只有整数指数才有正确输出。此处定义0^0=1。
 
 输出：storage large_number:math exp_any.output
 ```
@@ -1934,6 +2083,7 @@ e是自然对数的底，是一个无理数，e ≈2.718281828459045
 底数：storage large_number:math exp_any.input.base
 指数：storage large_number:math exp_any.input.expon
 底数仅支持正数，指数支持全double。
+对于正底数，double范围内的任意非0指数皆可计算；对于负底数，只有(正/负)奇数指数才有正确输出。对任意值开0次方均无意义。
 
 输出：storage large_number:math exp_any.output
 ```
@@ -1983,6 +2133,10 @@ e是自然对数的底，是一个无理数，e ≈2.718281828459045
 #### [指数函数] 浮点数的整数次幂 - 快速幂
 
 函数路径：large_number:float_base_int_power/fast_power/start
+
+可计算负底数或负指数
+
+指数范围：[-2147483647, 2147483647]
 
 快速幂算法性能稳定，无论多大的指数，都最多使用30次浮点乘法和30次浮点平方，全面优于递归相乘法。
 
@@ -2193,13 +2347,25 @@ $$
 Robert H. Windschitl在2002年提出的方法，其在十进制可获得有效数字八位数的精确度，已足以填满单精度浮点数的二进制有效数字24位：
 
 $$
-\Gamma(x+1)\approx \sqrt{\frac{2\pi}{x+1}}\left ( \frac{x+1}{\mathrm{e}}\sqrt{(x+1)\sinh{\left ( \frac{1}{x+1} \right ) }+\frac{1}{810(x+1)^6}} \right )^{x+1}
+\Gamma(x)\approx \sqrt{\frac{2\pi}{x}}\left ( \frac{x}{\mathrm{e}}\sqrt{x\sinh{\left ( \frac{1} {x} \right ) }\left [ +\frac{1}{810x^6}\right ] } \right )^{x}
 $$
+
+见：
+
+Viktor T. Toth. "Programmable Calculators: Calculators and the Gamma Function". 2006 [2018-11-18].
+
+https://www.rskey.org/CMS/the-library/?view=article&id=11
+
+这里计算的是Γ(x+1)，主要用于计算实数的阶乘
 
 由于数学库的浮点精度，实际上达不到这么多位有效数字，但在大多数情况下都比斯特林公式更准确。
 
 ```
 输入[double]：storage large_number:math gamma_function.input
+
+使用方括号里的校正项：set #gamma_function.robert_h.correct int 1
+设置为其他值则不使用，默认不使用。
+
 输出：storage large_number:math gamma_function.output
 ```
 
@@ -2211,21 +2377,50 @@ $$
 
 递推公式：
 
+已知Γ(x+a)求Γ(x)：
+
 $$
-\Gamma\left (x+1\right )=x\Gamma\left (x\right )=\Gamma\left (x+1-a\right )\cdot\prod_{n=1}^{a}x+1-n,\ a\in\mathbf{N}
+\Gamma \left( x \right) =\frac{\Gamma \left( x+a \right)}{\prod_{n=1}^a{\left( x+a-n \right)}},\ a\in \mathbf{N}
 $$
 
-注：Π为连乘符号。a的取值取决于要把x钳制到哪个区间。
+注：Π为大写的π，表示连乘。
 
-输入范围为区间: [0.001, 170.6026)
+已知Γ(x-a)求Γ(x)：
+
+$$
+\Gamma \left( x \right) =\Gamma \left( x-a \right) \prod_{n=1}^a{\left( x-n \right)},\,\,a\in \mathbf{N}
+$$
+
+输入范围为区间：(-10.0, 170.6025]
+
+这里计算的是Γ(x+1)，主要用于计算实数的阶乘。
+
+但请注意，Γ(x+1)对于负整数的输入没有定义，尽管此算法对于负整数仍会有输出，那只是为了避免让图像画出来看起来像是"画错了"。
+
+对小数位数不多于四位的输入值，此算法的伽玛函数精度最高。
 
 ```
-载入前置库：function large_number:gamma_function/recursion/database
-卸载前置库：data remove storage large_number:math gamma_databse
-
 输入[double]：storage large_number:math gamma_function.input
-
 输出：storage large_number:math gamma_function.output
+```
+
+　
+
+#### [阶乘-伽玛函数] 用斯特林公式估计阶乘的位数
+
+函数路径：large_number:gamma_function/decimal_digits/start
+
+公式：
+
+$$
+\left \lfloor \log_{10}(\Gamma(x+1)) \right \rfloor+1 \approx \left \lfloor \frac{\left ( x+\frac{1}{2} \right )\ln(x)-x+\frac{\ln(2\pi)}{2} }{\ln(10)} \right \rfloor +1
+$$
+
+```
+输入[double]：storage large_number:math factorial_decimal_digits.input
+输入范围：x>1
+
+输出：storage large_number:math factorial_decimal_digits.output
 ```
 
 　
@@ -2236,7 +2431,7 @@ $$
 
 行列式输入规则：必须有两层列表，每个子列表表示一行。如果该行某个元素为0也必须输入0，不支持元素省略。
 
-例如 [ [4,15,7],[6,13,4],[28,2,12] ] = 
+例如 [ [4,15,7],[6,13,4],[28,2,12] ] =
 
 $$
 \begin{vmatrix}
@@ -2582,6 +2777,8 @@ $$
 
 只给出实数根。
 
+注：在实际测试中发现，本算法对大系数方程 (例如a=83367.28, b=1.5E36, c=-2147483688.25, d=-8.8E7) 的计算过程中，会产生大数乘小倍率因子的情况。例如计算此方程过程中会产生"1.5E36*arccos(θ/3), θ≈1.192092895508E-7"这样的情况，θ稍有浮点误差就会导致结果天差地别。大系数容易导致浮点误差影响过大，所以用户使用时需自行斟酌输入系数。
+
 ```
 输入[double列表]：storage large_number:math cubic_equation.input [0.0,0.0,0.0,0.0]
 列表四项分别表示一元三次方程系数里的[a,b,c,d]，要求a≠0。
@@ -2653,8 +2850,8 @@ $$
 > 例如sin(7)+2应写成"(sin7)+2"，2ln(2+9)-3应写成"2·(ln(2+9))－3"
 
 ```
-函数列表 (已支持38种函数) ：
-exp; sin; cos; tan; arcsin; arccos; arctan; ln; √; Γ; ┕; ºLambertW; ¹LambertW; ||; sgn; []; [0]; —; ψ; Σ[1/n]n→; log; atan; nroot; eunorm₂; eunorm₃; >=; <=; ==; ≈≈; >/<; >-<; >>; <<; ≥≥; ≤≤; ºsinh; ºcosh; ºtanh
+函数列表 (已支持41种函数) ：
+exp; sin; cos; tan; arcsin; arccos; arctan; ln; √; Γ; ┕; ºLambertW; ¹LambertW; ||; sgn; []; [0]; —; ψ; Σ[1/n]n→; log; atan; nroot; eunorm₂; eunorm₃; >=; <=; ==; ≈≈; >/<; >-<; >>; <<; ≥≥; ≤≤; ºsinh; ºcosh; ºtanh; hign┕; hignºW; hign¹W
 
 介绍：
 
@@ -2668,10 +2865,13 @@ arccosβ = arccos(β) 弧度制
 arctanβ = arctan(β) 弧度制
 lnβ = ln(β)，自然对数
 √β = √β，平方根
-Γβ = 伽玛函数，gamma(β)，输入范围为区间：(0, 171.6271]
+Γβ = 伽玛函数，gamma(β)，使用递推公式计算的。输入范围为区间：(-10.0, 170.6025]
 ┕β = 逆伽玛函数，gamma(x)主分支的反函数，逆gamma(β)-1相当于阶乘的逆运算，输入范围：β≥𝜆，𝜆≈0.8856031944109。
-ºLambertWβ = LambertWº(β)，主分支，输入范围：[-1/e,∞)
-¹LambertWβ = LambertW¹(β)，-1的分支，输入范围：[-1/e,0)
+αhign┕β = 高精度 逆gamma(β)，牛顿迭代次数为α次
+ºLambertWβ = LambertW(β) 主分支，输入范围：[-1/e,∞)
+¹LambertWβ = LambertW(β) -1的分支，输入范围：[-1/e,0)
+αhignºWβ = 高精度 LambertW(β) 主分支，牛顿迭代次数为α次，输入值不要太靠近-1/e。
+αhign¹Wβ = 高精度 LambertW(β) -1的分支，牛顿迭代次数为α次，输入值不要太靠近-1/e。
 ||β = β的绝对值
 sgnβ = sgn(β)，符号函数
 []β = 把β向下取整
@@ -2679,9 +2879,9 @@ sgnβ = sgn(β)，符号函数
 —β = 破折号的一半，表示β的相反数。注：此符号与负号并不等价，此符号表示的是"取相反数"的函数。
 ψβ = ψ(β) digamma函数，又叫双伽玛函数，伽玛函数的对数的导数
 Σ[1/n]n→β = 调和级数前β项和
-ºsinhβ = sinh(β)
-ºcoshβ = cosh(β)
-ºtanhβ = tanh(β)
+ºsinhβ = sinh(β)，双曲正弦函数
+ºcoshβ = cosh(β)，双曲余弦函数
+ºtanhβ = tanh(β)，双曲正切函数
 
 二元运算
 αlogβ = 以α为底β的对数
@@ -2713,8 +2913,7 @@ sgnβ = sgn(β)，符号函数
 
 支持代入变量，解析时可自动把变量视为指定路径的数字。对只有变量存在的式子也可解析，例如计算["π"]会输出3.141592653589793
 
-目前支持的变量名：α; β; δ; ε; η; λ; μ; ξ; ω; ｘ; ｙ; ｚ
-此处的ｘｙｚ是全角字母
+目前支持的变量名：α; β; δ; ε; η; λ; μ; ξ; ω; ｘ; ｙ; ｚ;ｔ
 分别对应路径 (目标值只能是double)：
 α：storage large_number:math expression_evaluation_variables."α"
 β：storage large_number:math expression_evaluation_variables."β"
@@ -2729,6 +2928,8 @@ sgnβ = sgn(β)，符号函数
 ｘ：storage large_number:math expression_evaluation_variables."ｘ"
 ｙ：storage large_number:math expression_evaluation_variables."ｙ"
 ｚ：storage large_number:math expression_evaluation_variables."ｚ"
+ｔ：storage large_number:math expression_evaluation_variables."ｔ"
+这里的ｘｙｚｔ都是全角字母
 
 支持输入数学常数符号，解析时自动替换为对应数值：π，ｅ，γ，τ
 分别表示：圆周率，自然常数，欧拉常数，二倍的圆周率
@@ -2748,6 +2949,35 @@ sgnβ = sgn(β)，符号函数
 显示逆波兰式 (JSON文本)：
 {"nbt":"expression_evaluation.rev_polish_notation[]","storage":"large_number:math","separator":" "}
 ```
+
+　
+
+#### 附：输入字符串表达式的范例
+
+规定格式只是方便算法把字符串表达式解析为逆波兰式。算法真正能解析的表达式格式只有逆波兰式。
+
+`"ｅ^(—(((||ｘ)+(||ｙ))^2))"`
+
+$$
+\mathrm{e} ^{-(|x|+|y|)^2}
+$$
+
+`"((2^ｘ)/π－(ｅnroot(5*ｘ)))*ｘ^-2+6*(cos(||ｘ))+(cos3)"`
+
+$$
+\frac{2^x}{\pi}-\sqrt[\mathrm{e}]{5x}x^{-2}+6\cos(|x|)+\cos(3)
+$$
+
+`"ｘ^2.14－7*ｘ－(lnｘ)^2－13"`
+
+$$
+x^{2.14}-7x-(\ln(x))^2-13
+$$
+
+`"(arccos0.73)+(arcsin-0.3201)+(16.5atan23.303)－(√18.23)/(1.47E1+(arctan-7.2))"`
+$$
+\arccos(7.3)+\arcsin(-0.3201)+\mathrm{atan2}(16.5,\ 23.303)-\frac{\sqrt{18.23}}{1.47*10^1+\arctan(-7.2)}
+$$
 
 　
 
@@ -2773,8 +3003,8 @@ sgnβ = sgn(β)，符号函数
 位数：set #ope_pi.digit int
 
 输出 (数位自动靠后对齐)：
-字符串列表格式：storage large_number:pi_information pi
-万进制数组格式：storage large_number:pi_information pi_iarray
+字符串列表格式(含有小数点)：storage large_number:pi_information pi
+万进制数组格式(不含小数点)：storage large_number:pi_information pi_iarray
 
 显示以下JSON文本可显示输出：
 {"translate":"large_number.ope_pi.tell","fallback":"[\u00A7e卡儿的数学库\u00A7r]\n圆周率π [%1$s位]：\n%2$s","with":[{"score":{"name":"#ope_pi.digit","objective":"int"}},{"nbt":"pi[]","storage":"large_number:pi_information","separator":""}]}
@@ -2813,10 +3043,6 @@ execute positioned x y z rotated x y run function large_number:particle/function
 
 2. 每tick绘制若干个点
 
-从x=a绘制到x=b
-
-若在此期间执行粒子显示函数，会看到函数图像逐渐出现的动画
-
 ```
 a (1000倍)：#function_graph_1.a int
 b (1000倍)：#function_graph_1.b int
@@ -2828,6 +3054,8 @@ b (1000倍)：#function_graph_1.b int
 需要tick执行：function large_number:particle/function_graph_1/different_steps/t
 单tick绘制的点数(不可小于1)：#function_graph_1.loops int
 开始信号：set #function_graph_1.start int 1
+从x=a绘制到x=b
+若在此期间执行粒子显示函数，会看到函数图像逐渐出现的动画
 
 输出相对坐标列表：storage large_number:math function_graph_1_Pos
 
@@ -2916,11 +3144,129 @@ execute positioned x y z rotated x y run function large_number:particle/function
 
 　
 
+#### [科学计算+粒子图形] 参数方程图像
+
+参数方程就是形如下式的方程。自变量为参数t，x和y坐标有不同的表达式：
+
+$$
+\left\{\begin{matrix}
+x=f(t) \\
+y=g(t)
+\end{matrix}\right.
+$$
+
+这里取参数变量为 "ｔ"。
+
+1. 函数表达式转逆波兰式：large_number:particle/parametric_equation/to_rev_polish_notation
+
+转化后直接覆盖此模块的逆波兰式输入接口，因此可以转化后直接进行图像绘制。
+
+转化完成会在聊天栏有提示
+
+```
+输入字符串表达式：
+x的表达式：storage large_number:math parametric_equation_particle.function_X 
+y的表达式：storage large_number:math parametric_equation_particle.function_Y
+输入规则等同于"表达式求值 - 科学计算"
+
+输出逆波兰式：
+x的表达式：storage large_number:math parametric_equation_particle.rev_polish_notation_X
+y的表达式：storage large_number:math parametric_equation_particle.rev_polish_notation_Y
+```
+
+2. 根据逆波兰式绘制图像 - 单tick绘制法
+
+```
+输入逆波兰式：
+x的表达式：storage large_number:math parametric_equation_particle.rev_polish_notation_X
+y的表达式：storage large_number:math parametric_equation_particle.rev_polish_notation_Y
+
+输入t的范围[浮点数]：
+起始值：storage large_number:math parametric_equation_particle.t_start
+结束值：storage large_number:math parametric_equation_particle.t_end
+t的步长：storage large_number:math parametric_equation_particle.t_step
+内部以一千倍放大存入int进行比较，因此允许的值的范围是：[-2147483, 2147483]
+注意t的范围不能超出函数允许的范围
+
+计算坐标：function large_number:particle/parametric_equation/start
+计算完成会在聊天栏有提示
+
+输出相对坐标列表：storage large_number:math parametric_equation_particle_Pos
+
+显示粒子：
+execute positioned x y z rotated x y run function large_number:particle/parametric_equation/particle
+旋转和位移的基点是t的起始值算出来的点
+```
+
+3. 根据逆波兰式绘制图像 - 多tick绘制法
+
+```
+输入逆波兰式：
+x的表达式：storage large_number:math parametric_equation_particle.rev_polish_notation_X
+y的表达式：storage large_number:math parametric_equation_particle.rev_polish_notation_Y
+
+输入t的范围[浮点数]：
+起始值：storage large_number:math parametric_equation_particle.t_start
+结束值：storage large_number:math parametric_equation_particle.t_end
+t的步长：storage large_number:math parametric_equation_particle.t_step
+内部以一千倍放大存入int进行比较，因此允许的值的范围是：[-2147483, 2147483]
+注意t的范围不能超出函数允许的范围
+
+计算坐标：
+单tick绘制点数(不可小于1)：#parametric_equation_particle.loops int
+开始信号：set #parametric_equation_particle.start int 1
+需要tick执行：function large_number:particle/parametric_equation/different_steps/tick
+绘制完成会在聊天框有提示
+若在此期间执行粒子显示函数，会看到图像逐渐出现的动画
+
+输出相对坐标列表：storage large_number:math parametric_equation_particle_Pos
+
+显示粒子：
+execute positioned x y z rotated x y run function large_number:particle/parametric_equation/particle
+旋转和位移的基点是t的起始值算出来的点
+```
+
+　
+
+#### [科学计算+粒子图形] 矩形范围内隐式方程F(x,y)=0的图像
+
+函数表达式直接取 "表达式求值 - 科学计算" 解析出来的逆波兰式，取变量为ｘ和ｙ。
+
+绘制方式是多tick绘制，每tick绘制若干个点。
+
+在范围内按步长逐个点暴力测试F(x,y)的结果按某种精度是否接近0，如果是则绘制该点。
+
+绘制隐式方程与显式不同，有时候测试了很多个点都不一定有一个符合条件，相当于用绘制二元函数图像的算力去绘制一元函数。隐式图像真的很吃算力，就算是 `"ｘ²*(sin(1.5*ｙ))－1"` 这种简单表达式按0.02步长，每tick测试40个点，绘制{-5<y<5, -5<x<5}区域的图像，我跑了21分钟才跑出来。
+
+```
+x_min (1000倍)：#implicit.x_min int
+x_max (1000倍)：#implicit.x_max int
+y_min (1000倍)：#implicit.y_min int
+y_max (1000倍)：#implicit.y_max int
+矩形范围不应超出函数实际允许的输入值范围
+
+步长 (1000倍)：s#implicit.step int
+精度：#implicit.accuracy.1ex int
+以某种精度测试F(x,y)的结果是否接近0。-1表示1E-1精度测试为0，-2表示1E-2精度，以此类推。范围是[-10, 4]。
+
+计算坐标：
+需要tick执行：function large_number:particle/implicit/tick
+单tick测试点数(不可小于1)：#implicit.loops int
+开始的信号：set #implicit_Pos.tick_start_deff2 int 1
+
+绘制完成会在聊天框有提示
+若在此期间执行粒子显示函数，会看到函数图像逐渐出现的动画
+
+输出相对坐标列表：storage large_number:math implicit_Pos
+
+显示粒子：
+execute positioned x y z rotated x y run function large_number:particle/implicit/particle
+旋转和位移的基点是(0,0)点
+```
+
+　
+
 #### [特殊函数] LambertW函数
-
-LambertW(x)：large_number:lambertw/start
-
-LambertW.(-1) (x)：large_number:lambertw/-1/start
 
 LambertW(x)是x\*e\^x的反函数
 
@@ -2940,16 +3286,40 @@ LambertW.(-1) (x)：[-1/e, 0]
 
 -1/e≈-0.3678794411714
 
+主分支：LambertW(x)：large_number:lambertw/start
+
+-1的分支：LambertW.(-1) (x)：large_number:lambertw/-1/start
+
 ```
 输入[double]：storage large_number:math lambertw.input
+输出：storage large_number:math lambertw.output
+```
+
+牛顿迭代法求高精度函数值：
+
+高精度 主分支：large_number:lambertw/high_precision
+
+高精度 -1的分支：large_number:lambertw/-1/high_precision
+
+迭代式：
+
+$$
+x_{n+1}=\frac{x_n^2+a_0\mathrm{e}^{-x_n} }{x_n+1}
+$$
+a_0就是LambertW(x)的输入值。
+
+```
+输入[double]：storage large_number:math lambertw.input
+输入值不要太靠近-1/e
+
+迭代次数[int]：storage large_number:math newton.s_method.loops
+
 输出：storage large_number:math lambertw.output
 ```
 
 　
 
 #### [特殊函数] 逆伽玛函数 - F.K.Amenyou公式
-
-函数路径：large_number:inverse_gamma_function/start
 
 这里计算的是Γ(x+1)的反函数，就是已知x的阶乘求x。
 
@@ -2961,9 +3331,9 @@ LambertW.(-1) (x)：[-1/e, 0]
 
 在[𝜑,∞)区间内，Γ(x+1)严格单调，所以在𝑥∈[𝜑,∞)时，Γ(x+1)存在反函数。
 
-定义隐式x=Γ(𝑦+1) (𝑦≥𝜆)，满足此关系式的点集就是正实数的反阶乘函数。称为逆Γ(x+1)，定义域为[𝜆,∞)。
+定义隐式x=Γ(𝑦+1) (𝑦≥𝜆)，满足此关系式的点集就是正实数的逆阶乘函数。称为逆Γ(x+1)，定义域为[𝜆,∞)。
 
-F.K.Amenyou公式：
+F.K.Amenyou公式：(逆Γ(x+1)主分支的近似)
 
 $$
 逆\Gamma\left ( {x+1} \right )\sim \frac {\ln {\left ( {\frac {x} {\sqrt {2π}}} \right )}} {\mathrm{LambertW}\left ( {\frac {\ln {\left ( {\frac {x} {\sqrt {2π}}} \right )}} {\mathrm{e}}} \right )}-\frac {1} {2}+\frac {1} {30x}
@@ -2971,7 +3341,11 @@ $$
 
 相关论文：
 
+Amenyou, Folitse Komla, "Properties and Computation of the Inverse of the Gamma function" (2018). Electronic Thesis and Dissertation Repository. 5365.
+
 https://ir.lib.uwo.ca/etd/5365/
+
+Richard Rochberg. The principal inverse of the gamma function (2011).
 
 https://www.ams.org/journals/proc/2012-140-04/S0002-9939-2011-11023-2/
 
@@ -2983,10 +3357,31 @@ $$
 
 𝜑≈0.4616321449684，𝜆≈0.8856031944109
 
-输入范围：x≥𝜆
+1. 直接用公式计算：large_number:inverse_gamma_function/start
 
 ```
 输入[double]：storage large_number:math inverse_gamma_function.input
+输入范围：x≥𝜆
+
+输出：storage large_number:math inverse_gamma_function.output
+```
+
+2. 用牛顿迭代法求高精度结果：large_number:inverse_gamma_function/high_precision
+
+迭代式：
+$$
+x_{n+1}=x_n-\frac{\Gamma(x_n+1)-a_0}{\Gamma(x_n+1)\psi(x_n+1)}
+$$
+a_0就是逆Γ(x+1)的输入值。
+
+ψ(x)就是伽玛函数的自然对数的导数，也叫digamma函数。
+
+```
+输入[double]：storage large_number:math inverse_gamma_function.input
+输入范围：x>1
+
+迭代次数[int]：storage large_number:math newton.s_method.loops
+
 输出：storage large_number:math inverse_gamma_function.output
 ```
 
@@ -3180,19 +3575,22 @@ $$
 
 求出来的结果只能是个数（是数值积分，而且无法处理含参结果）。
 
-被积函数直接取 "表达式求值 - 科学计算" 解析出来的逆波兰式，取积分变量为ｘ。
+被积函数直接取 "表达式求值 - 科学计算" 解析出来的逆波兰式，取积分变量为ｘ。被积函数在积分区间内必须"黎曼可积"。
 
-1. 黎曼积分法
+```
+显示以下json文本可显示积分结果：
+["∫[",{"nbt":"expression_evaluation.definite_integral.a","storage":"large_number:math"},", ",{"nbt":"expression_evaluation.definite_integral.b","storage":"large_number:math"},"](",{"nbt":"expression_evaluation.input","storage":"large_number:math"},")dｘ≈",{"nbt":"expression_evaluation.definite_integral.output","storage":"large_number:math"}]
+```
 
-在区间里平均距离取样，把采样得到的值乘上小区间宽度。被积函数在积分区间内必须"黎曼可积"。
+1. 黎曼积分法 - 梯形法则
 
-公式 (梯形法则)：
+公式：
 
 $$
 \int ^b_a {f(x)\ \mathrm{d}x\ \approx}\ \frac {b-a} {k}\left ( {\frac {f\left (a \right )+f\left (b \right )} {2}+\sum ^{k-1}_{n=1} {f\left ( {a+\frac {b-a} {k}n} \right )}} \right )
 $$
 
-其中k是区间内小矩形的数量。这里的小矩形的高度取的是小区间右端的函数值。
+其中k是区间内小梯形的数量。
 
 > [0,1]区间的积分：large_number:definite_integral/riemann_integral/0_1/start
 >
@@ -3205,7 +3603,7 @@ $$
 对于非[0,1]区间的积分，则有变换公式：
 
 $$
-\int_a^bf(x)\mathrm{d}x=(b-a)\int_0^1f(a+(b-a)t)\mathrm{d}t
+\int_a^bf(x)\ \mathrm{d}x=(b-a)\int_0^1f(a+(b-a)t)\ \mathrm{d}t
 $$
 
 详见：https://zhuanlan.zhihu.com/p/659412180
@@ -3219,7 +3617,7 @@ $$
 ```
 积分区域 下限[double]：storage large_number:math expression_evaluation.definite_integral.a 1.0
 积分区域 上限[double]：storage large_number:math expression_evaluation.definite_integral.b 2.0
-积分区间内小矩形的数量[int]：storage large_number:math expression_evaluation.definite_integral.dx_times 200
+积分区间内小梯形的数量[int]：storage large_number:math expression_evaluation.definite_integral.dx_times 200
 取正整数，上限是1000000000，不宜太多，一般取100~500。如果是蒙特卡洛积分法则此参数为取样次数。
 
 输出：storage large_number:math expression_evaluation.definite_integral.output
@@ -3242,6 +3640,48 @@ $$
 开始信号：set ##definite_integral.different_steps.start int 1
 
 输出：storage large_number:math expression_evaluation.definite_integral.output
+```
+
+4. 黎曼积分法 - 离散点积分：large_number:definite_integral/discrete_points/start
+
+采用梯形法则。(左矩形+右矩形)/2=梯形。
+
+公式：设输入的点列为
+
+$$
+\left\{ \left( x_1,y_1 \right) ,\left( x_2,y_2 \right) ,\cdots ,\left( x_n,y_n \right) \right\}
+$$
+
+则点列的积分约为：
+
+$$
+\frac{1}{2}\sum_{k=1}^{n-1}{\left( x_{k+1}-x_k \right) \left( y_{k+1}+y_k \right)}
+$$
+
+```
+输入[double二维点列]：storage large_number:math area_ab_discrete_points.input [[1.0,2.0],[2.0,2.5]]
+需要自行排序
+
+输出：storage large_number:math area_ab_discrete_points.output
+```
+
+5. 复化辛普森求积公式：large_number:definite_integral/composite_simpson-s_rule/start
+
+复化求积公式一种高精度的数值积分方法。
+
+公式：把区间[a,b]n等分，步长h=(b-a)/n，分点x_k=a+kh (k=0,1,...,n)，则复化辛普森公式为：
+$$
+S_n=\frac{h}{6}\left ( f(a)+f(b)+2\sum_{k=1}^{n-1}f\left ( x_k \right )+4\sum_{k=0}^{n-1}\left ( x_{k+\frac{1}{2}} \right )     \right )
+$$
+
+```
+积分区域 下限[double]：storage large_number:math expression_evaluation.definite_integral.a 1.0
+积分区域 上限[double]：storage large_number:math expression_evaluation.definite_integral.b 2.0
+分割区间的份数[int]：storage large_number:math expression_evaluation.definite_integral.dx_times 200
+取正整数，上限是99999999，不宜太多，一般取100~500。
+
+输出：storage large_number:math expression_evaluation.definite_integral.output
+如果算完后此路径不存在，则表明计算量过大，超出了单tick的命令执行量，需要异步计算。
 ```
 
 　
@@ -3342,7 +3782,7 @@ $$
 需要tick执行：`function large_number:series_sum/of_array/tick`
 
 ```
-求和的目标数列[double列表]：storage large_number:math series_sum_of_array
+求和的目标数列[double列表]：storage large_number:math series_sum_of_array []
 求和数列每一项的值不应超出函数实际允许的输入值范围
 
 单tick求和项数(不可小于1)：#series_sum.of_score.loops int
@@ -3353,6 +3793,37 @@ $$
 
 显示以下JSON文本可看到求和进度：
 [{"score":{"name":"#temp_series_sum.of_array.loop","objective":"int"}},"/",{"score":{"name":"#series_sum.of_score.max","objective":"int"}}]
+```
+
+　
+
+#### [微积分] 牛顿迭代法求函数零点
+
+公式：
+
+$$
+x_{n+1}=x_n-\frac{f\left( x_n \right)}{f'\left( x_n \right)}
+$$
+
+多次迭代：large_number:newton.s_method/start
+
+多次迭代计算完成会在聊天框有提示
+
+单次迭代：large_number:newton.s_method/loop_once
+
+```
+函数直接取"表达式求值-科学计算"得到的逆波兰式，以ｘ为自变量。
+
+输入初值：storage large_number:math newton.s_method.start_value
+迭代次数：storage large_number:math newton.s_method.loops
+
+导数的dx值：storage large_number:math expression_evaluation.differential.dx
+dx是一个较小的值，范围是[1, 1E-9]，因浮点误差的存在，此值不可太小，一般选0.01~0.001
+
+x_n：storage large_number:math newton.s_method.output
+
+注：
+"storage large_number:math newton.s_method.start_value"这个路径只是作为一个存储初值的路径，迭代过程中产生的x_n都会存储在"storage large_number:math newton.s_method.output"。因此若使用单次迭代，应把x_n输入到"storage large_number:math newton.s_method.output"。
 ```
 
 　
