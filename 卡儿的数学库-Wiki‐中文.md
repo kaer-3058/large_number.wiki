@@ -2948,8 +2948,8 @@ $$
 > 例如sin(7)+2应写成"(sin7)+2"，2ln(2+9)-3应写成"2·(ln(2+9))－3"
 
 ```
-函数列表 (已支持41种函数) ：
-exp; sin; cos; tan; arcsin; arccos; arctan; ln; √; Γ; ┕; ºLambertW; ¹LambertW; ||; sgn; []; [0]; —; ψ; Σ[1/n]n→; log; atan; nroot; eunorm₂; eunorm₃; >=; <=; ==; ≈≈; >/<; >-<; >>; <<; ≥≥; ≤≤; ºsinh; ºcosh; ºtanh; hign┕; hignºW; hign¹W
+函数列表 (已支持42种函数) ：
+exp; sin; cos; tan; arcsin; arccos; arctan; ln; √; Γ; ┕; ºLambertW; ¹LambertW; ||; sgn; []; [0]; —; ψ; Σ[1/n]n→; log; atan; nroot; eunorm₂; eunorm₃; >=; <=; ==; ≈≈; >/<; >-<; >>; <<; ≥≥; ≤≤; ºsinh; ºcosh; ºtanh; hign┕; hignºW; hign¹W; erf
 
 介绍：
 
@@ -2980,6 +2980,7 @@ sgnβ = sgn(β)，符号函数
 ºsinhβ = sinh(β)，双曲正弦函数
 ºcoshβ = cosh(β)，双曲余弦函数
 ºtanhβ = tanh(β)，双曲正切函数
+erfβ = erf(β)，高斯误差函数
 
 二元运算
 αlogβ = 以α为底β的对数
@@ -3540,6 +3541,26 @@ $$
 ```
 输入[double]：storage large_number:math hyperbolic_function.input
 输出：storage large_number:math hyperbolic_function.output
+```
+
+　
+
+#### [特殊函数] 高斯误差函数
+
+函数路径：large_number:error_function/start
+
+公式：
+$$
+\begin{aligned}
+	& \text{erf}\left( x \right) =\frac{1}{\sqrt{\pi}}\int_{-x}^x{\text{e}^{-t^2}\,\text{d}t}=\frac{2}{\sqrt{\pi}}\int_0^x{\text{e}^{-t^2}\,\text{d}t}\\
+	& \text{erf}\left( x \right) \approx \text{sgn} \left( x \right) \sqrt{1-\exp \left( -x^2\frac{\frac{4}{\pi}+ax^2}{1+ax^2} \right)}\\
+\end{aligned}
+$$
+其中a≈0.147
+
+```
+输入：storage large_number:math error_function.input
+输出：storage large_number:math error_function.output
 ```
 
 　
