@@ -1712,6 +1712,37 @@ double排序
 
 　
 
+#### [列表] double列表的最大值/最小值
+
+函数路径：large_number:list_operation/double_extrema/start
+
+```
+输入目标列表：storage large_number:math double_extrema.input [1.0, 2.0]
+
+输入搜索模式：storage large_number:math double_extrema.mode
+输入值为字符串，"max"是找最大值，"min"是找最小值
+
+输出：storage large_number:math double_extrema.output
+```
+
+　
+
+#### [列表] int列表的最大值/最小值
+
+1. 任意两个元素之差不会超出int范围：large_number:list_operation/int_extrema/small/start
+2. 任意两个元素之差可能会超出int范围：large_number:list_operation/int_extrema/large/start
+
+```
+输入目标列表：storage large_number:math int_extrema.input [1,2,4]
+
+输入搜索模式：storage large_number:math int_extrema.mode
+输入值为字符串，"max"是找最大值，"min"是找最小值
+
+输出：storage large_number:math int_extrema.output
+```
+
+　
+
 #### [概率] 离散随机数 - 二项分布
 
 测试1：large_number:random/binomial_distribution/test1
@@ -2470,6 +2501,73 @@ $$
 
 输出：#invers_num.output int
 若输入的列表没有重复项，且逆序数=(元素数-1)*元素数/2，则列表元素为从大到小排列。
+```
+
+　
+
+#### [线性代数] 解线性方程组
+
+函数路径：large_number:linear_equations/start
+
+<img src="https://s21.ax1x.com/2025/05/04/pEbLHCF.png" style="zoom:60%;" />
+
+使用带行交换的高斯消元法，选择列主元。
+
+```
+输入
+输入系数矩阵：data modify storage large_number:math linear_equations.inputA set value [[4.17d,15d,7d],[6d,13.5d,4d],[-28.15d,2d,12d]]
+系数矩阵输入规则：必须有两层列表，每个子列表表示一行。如果某个元素为0也必须输入0，不支持元素省略。元素必须都是double型浮点数。
+此算法支持解1~10阶线性方程组，因此支持输入1~10阶矩阵
+
+输入等号右边的向量：data modify storage large_number:math linear_equations.inputB set value [7.0, 8.6, 2.33]
+列向量输入规则：单层列表。不支持元素省略，元素必须都是double型浮点数。
+
+设置为1b即可计算系数矩阵的行列式：data modify storage large_number:math linear_equations.ope_det set value 1b
+
+设置矩阵中找到的主元在小于给定精度时视为0，此时可判断这个矩阵不满秩，即方程组不存在唯一解：
+data modify storage large_number:math linear_equations.min_approaching set value -6
+例如，如果参数值为-6，则表示矩阵消元过程中，如果找到的主元在高于或等于1e-6精度下为0，此时矩阵可以近似为奇异矩阵
+范围为-8~1。此路径作为是否要报错的依据之一。
+
+输出
+storage large_number:math linear_equations.matrix_approaching_zero
+此路径表示矩阵在消元过程中，找到的主元以某种精度接近0。这是一个整数参数，范围为-8~1。例如，如果参数值为-6，则表示矩阵消元过程中，找到的主元在最高1e-6精度下接近0
+
+storage large_number:math linear_equations.output_matrix
+高斯消元后，系数矩阵化为的上三角矩阵
+
+storage large_number:math linear_equations.det_sign
+由于矩阵进行行/列交换后，矩阵的行列式会变号，此路径表示消元后的上三角矩阵求行列式时是否要把结果取相反数。
+
+storage large_number:math linear_equations.det
+系数矩阵的行列式值
+
+storage large_number:math linear_equations.order
+系数矩阵的阶数。如果此值为-1则表示输入的矩阵格式不正确，此值为-2则表示算法判定此矩阵接近奇异矩阵，方程组可能不存在唯一解。
+
+storage large_number:math linear_equations.output
+求得的未知数向量。正常来说是一个单层列表。若矩阵被判定为接近奇异矩阵，则此值为字符串: "NaNd"
+```
+
+**使用范例**：
+
+假设要求线性方程组
+$$
+\left\{ \begin{array}{l}
+	5a+3b-7c=3\\
+	2a+4b+6c=15\\
+	8a-2b+13c=2\\
+\end{array} \right.
+$$
+
+```
+输入系数矩阵：data modify storage large_number:math linear_equations.inputA set value [[5d,3d,-7d],[2d,4d,6d],[8d,-2d,13d]]
+输入等号右边的向量：data modify storage large_number:math linear_equations.inputB set value [3d,15d,2d]
+一般来说这个路径设置为-6就不用管了：data modify storage large_number:math linear_equations.min_approaching set value -6
+
+然后执行函数：function large_number:linear_equations/start
+然后获取结果：data get storage large_number:math linear_equations.output
+此时获取到了一个包含三个元素的列表。列表里第一项是a，第二项是b，第三项是c
 ```
 
 　
@@ -3682,6 +3780,22 @@ $$
 
 输出：storage large_number:math expression_evaluation.definite_integral.output
 如果算完后此路径不存在，则表明计算量过大，超出了单tick的命令执行量，需要异步计算。
+```
+
+6. 复化辛普森求积公式 - 每tick计算n个小区间
+
+需要tick执行：`function large_number:definite_integral/composite_simpson-s_rule/different_steps/tick`
+
+```
+积分区域 下限[double]：storage large_number:math expression_evaluation.definite_integral.a 1.0
+积分区域 上限[double]：storage large_number:math expression_evaluation.definite_integral.b 2.0
+分割区间的份数[int]：storage large_number:math expression_evaluation.definite_integral.dx_times 200
+取正整数，上限是99999999。
+
+单tick计算的小矩形数量(不可小于1)：#definite_integral.loops int
+开始信号：set #int.composite_simpson-s_rule_info int 1
+
+输出：storage large_number:math expression_evaluation.definite_integral.output
 ```
 
 　
