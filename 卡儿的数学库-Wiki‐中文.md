@@ -599,6 +599,8 @@ entity 28529-0-3d00-0-2c4200ee8401 transformation.scale
 
 2. 记分板算法：large_number:float_add_subtra/new/start
 
+记分板算法只有float精度
+
 ```
 输入[浮点数]：
 storage large_number:math float_add_subtra.input1
@@ -2569,6 +2571,18 @@ $$
 然后获取结果：data get storage large_number:math linear_equations.output
 此时获取到了一个包含三个元素的列表。列表里第一项是a，第二项是b，第三项是c
 ```
+
+**实际精度测试**
+
+当使用此算法求解线性方程组
+$$
+\left\{ \begin{array}{l}
+	7a+8b+9c=1.2\\
+	7a+8b+9.0001c=888.78\\
+	-2.1a+3b+17.7c=-0.007\\
+\end{array} \right.
+$$
+时，由于存在两个系数非常接近的方程，系数矩阵会很接近奇异矩阵，实际计算后算法会提示系数矩阵在1E-4精度下接近奇异矩阵，因此会造成小浮点数乘除大浮点数的情况，精度波动会非常明显，导致实际上只有c值算对了。
 
 　
 
