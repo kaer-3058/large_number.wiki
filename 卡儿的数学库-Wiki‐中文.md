@@ -52,7 +52,7 @@ https://github.com/kaer-3058/large_number/wiki/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF
 
 #### 数学库介绍图
 
-![](https://s21.ax1x.com/2024/11/13/pAgGp5Q.jpg)
+![](https://s21.ax1x.com/2025/07/29/pVY0zNR.jpg)
 
 　
 
